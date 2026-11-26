@@ -2,6 +2,7 @@
 
 :is(.single__card, .grid--two .grid__card) {
     @include mx.flex(row, flex-start, stretch);
+    position: relative;
     gap: 24px;
 }
 
@@ -9,7 +10,8 @@
     flex: 1 1 0;
     align-self: stretch;
     min-width: 0;
-    padding: 0;
+    padding: 0 0 58px;
+    overflow-wrap: break-word;
 
     h3 {
         font-size: 36px;
@@ -19,6 +21,17 @@
     p {
         font-size: 24px;
     }
+}
+
+:is(.single__card > .single__arrow,
+    .grid--two .grid__card > .grid__arrow) {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    z-index: 2;
+    width: 48px;
+    height: 48px;
+    font-size: 28px;
 }
 
 .single {
@@ -73,18 +86,20 @@
     }
 
     .grid__wrapper {
+        @include mx.flex(row, flex-start, stretch);
         flex: 0 1 calc(50% - 21px);
+        min-width: 0;
     }
 
     .grid__card {
         width: 100%;
+        max-width: 550px;
         height: 100%;
-        max-width: none;
     }
 
     .grid__preview-frame {
-        flex: 0 0 40%;
-        width: 40%;
+        flex: 0 1 250px;
+        width: 250px;
         min-width: 0;
     }
 

@@ -1,25 +1,28 @@
-<div class="website-background"
-  [style.background-color]="content.hero().backgroundColor" [style.color]="content.hero().textColor">
+<div class="website-background" [style.background-color]="content.hero().backgroundColor"
+  [style.color]="content.hero().textColor">
 
   <app-header />
   <app-demo-aside />
 
+  @if (isHome()) {
   <main>
     <app-hero />
   </main>
+  }
 
 </div>
 
 <app-icons />
 
-@if (mode.freelancer()) {
+@if (isHome() && mode.freelancer()) {
 <app-services />
 <app-about-me />
 <app-reviews />
 <!-- Freelancer: services -->
 }
 
+<router-outlet />
+
 <app-touch />
 
 <app-footer />
-<router-outlet />

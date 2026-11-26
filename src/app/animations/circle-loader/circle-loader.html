@@ -1,0 +1,7 @@
+<app-circle-arrow class="circle-loader__icon" aria-hidden="true" />
+
+<span class="circle-loader__ring" aria-hidden="true">
+    @for (dot of dots; track dot) {
+    <span class="circle-loader__dot" [style.--i]="dot"></span>
+    }
+</span>

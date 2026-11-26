@@ -1,6 +1,9 @@
 :is(.single__card, .grid__card, .carousel__card) {
     transform: scale(1);
-    transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition:
+        transform 450ms cubic-bezier(0.22, 1, 0.36, 1),
+        filter 300ms ease,
+        opacity 300ms ease;
 
     &:hover,
     &:focus-within {
@@ -49,6 +52,40 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
+
+    // Grayscale only for grids with 3-4 cards and carousels.
+    .grid:not(.grid--two) .grid__preview img,
+    .carousel .carousel__preview img {
+        filter: grayscale(1);
+        transition: filter 450ms ease;
+    }
+
+    // Restore image colors on hover or keyboard focus.
+    .services:not(.services--loading) {
+
+        .grid:not(.grid--two) .grid__card,
+        .carousel .carousel__card {
+
+            &:hover,
+            &:focus-within {
+                :is(.grid__preview, .carousel__preview) img {
+                    filter: grayscale(0);
+                }
+            }
+        }
+    }
+
+    // Keep the selected image colored during navigation.
+    .services--loading {
+
+        .grid:not(.grid--two) .grid__card.is-loading,
+        .carousel .carousel__card.is-loading {
+            :is(.grid__preview, .carousel__preview) img {
+                filter: grayscale(0);
+            }
+        }
+    }
+
     .carousel {
         --sf-carousel-hover-pull: 16px;
 
@@ -128,6 +165,40 @@
     }
 }
 
+// Freeze all service cards while navigation is pending.
+.services--loading {
+    :is(.single__list, .grid__list, .carousel__list) {
+        pointer-events: none;
+        cursor: wait;
+    }
+
+    :is(.single__card, .grid__card, .carousel__card) {
+        transform: scale(1);
+
+        &:not(.is-loading) {
+            filter: grayscale(0.65) brightness(0.9);
+            opacity: 0.55;
+        }
+
+        &.is-loading {
+            filter: none;
+            opacity: 1;
+        }
+    }
+
+    :is(.single__card, .grid__card, .carousel__card) {
+        :is(.single__preview-frame, .grid__preview-frame, .carousel__preview-frame) {
+
+            &::before,
+            &::after {
+                inset: -8px;
+                opacity: 0;
+                filter: none;
+            }
+        }
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     :is(.single__card, .grid__card, .carousel__card) {
         transition: none;
@@ -139,5 +210,9 @@
         &::after {
             transition: none;
         }
+    }
+
+    :is(.grid__preview, .carousel__preview) img {
+        transition: none;
     }
 }

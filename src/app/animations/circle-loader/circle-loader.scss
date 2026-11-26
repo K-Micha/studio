@@ -1,0 +1,173 @@
+@use 'sass:map';
+@use '../../../scss/abstract/variables' as *;
+
+@property --ring-darkness {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 0%;
+}
+
+:host {
+    position: relative;
+    grid-column: 2;
+    grid-row: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    justify-self: end;
+    width: 38px;
+    height: 38px;
+    box-sizing: border-box;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    background:
+        linear-gradient(#fff, #fff) padding-box,
+        linear-gradient(135deg,
+            map.get($hover-line, gold-dark) 0%,
+            map.get($hover-line, gold-deep) 12%,
+            map.get($hover-line, gold) 25%,
+            color-mix(in srgb,
+                map.get($hover-line, champagne),
+                map.get($hover-line, gold) var(--ring-darkness)) 37%,
+            color-mix(in srgb,
+                map.get($hover-line, ivory),
+                map.get($hover-line, champagne) var(--ring-darkness)) 45%,
+            color-mix(in srgb,
+                map.get($hover-line, white),
+                map.get($hover-line, champagne) var(--ring-darkness)) 50%,
+            color-mix(in srgb,
+                map.get($hover-line, ivory),
+                map.get($hover-line, champagne) var(--ring-darkness)) 55%,
+            color-mix(in srgb,
+                map.get($hover-line, champagne),
+                map.get($hover-line, gold) var(--ring-darkness)) 63%,
+            map.get($hover-line, gold) 75%,
+            map.get($hover-line, gold-deep) 88%,
+            map.get($hover-line, gold-dark) 100%) border-box;
+    background-repeat: no-repeat;
+    animation: arrow-ring-glint 6s ease-in-out infinite;
+    box-shadow:
+        0 0 0 0.5px rgba(196, 170, 127, 0.18),
+        0 0 8px rgba(196, 170, 127, 0.12);
+    color: #47382d;
+    font-size: 23px;
+    line-height: 1;
+    pointer-events: none;
+    transition: box-shadow 220ms ease;
+}
+
+.circle-loader {
+    &__icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        opacity: 1;
+        transform: scale(1);
+        transition: opacity 220ms ease, transform 280ms ease;
+    }
+
+    &__ring {
+        position: absolute;
+        inset: -2px;
+        opacity: 0;
+        transform: scale(0.7);
+        transition: opacity 280ms ease, transform 280ms ease;
+        pointer-events: none;
+    }
+
+    &__dot {
+        position: absolute;
+        inset: 3px;
+        transform: rotate(calc(var(--i) * 18deg));
+
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: calc(50% - 2px);
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: map.get($hover-line, champagne);
+            box-shadow:
+                0 0 4px map.get($hover-line, ivory),
+                0 0 9px map.get($hover-line, gold),
+                0 0 15px rgba(196, 170, 127, 0.55);
+            opacity: 0;
+            transform: scale(0);
+        }
+    }
+}
+
+:host(.is-loading) {
+    border-color: transparent;
+    background: none;
+    box-shadow: none;
+    animation: none;
+
+    .circle-loader__icon {
+        opacity: 0;
+        transform: scale(0.65);
+    }
+
+    .circle-loader__ring {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    .circle-loader__dot::before {
+        animation: circle-loader-pulse 2s linear infinite;
+        animation-delay: calc(var(--i) * -0.1s);
+    }
+}
+
+@keyframes arrow-ring-glint {
+
+    0%,
+    15% {
+        --ring-darkness: 0%;
+    }
+
+    45%,
+    55% {
+        --ring-darkness: 100%;
+    }
+
+    85%,
+    100% {
+        --ring-darkness: 0%;
+    }
+}
+
+@keyframes circle-loader-pulse {
+
+    0%,
+    12% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+
+    80%,
+    100% {
+        opacity: 0;
+        transform: scale(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    :host,
+    .circle-loader__icon,
+    .circle-loader__ring {
+        animation: none;
+        transition: none;
+    }
+
+    :host(.is-loading) .circle-loader__dot::before {
+        animation: none;
+        opacity: 0.7;
+        transform: scale(0.8);
+    }
+}
