@@ -1,4 +1,4 @@
-import { afterRenderEffect, Component, computed, DestroyRef, ElementRef, HostListener, inject, signal, viewChild } from '@angular/core';
+import { afterNextRender, afterRenderEffect, Component, computed, DestroyRef, ElementRef, HostListener, inject, signal, viewChild } from '@angular/core';
 import { WebsiteContentService } from '../../core/website-content.service';
 import { WebsiteModeService } from '../../core/website-mode.service';
 import { PointerGesture } from '../../shared/pointer/pointer';
@@ -16,6 +16,7 @@ const INDICATOR_STEP = 30;
 const INDICATOR_DURATION = 340;
 const OBSERVER_MARGIN = '-55% 0px -35% 0px';
 const CAROUSEL_EASING = 'cubic-bezier(0.22, 1, 0.36, 1)';
+const COMPACT_BREAKPOINT = '(max-width: 999px)';
 
 /**
 *Displays the configured services for the current website.
@@ -38,12 +39,14 @@ export class Services {
 
   private observer: IntersectionObserver | null = null;
   private observedPreview: Element | null = null;
+  private mediaQuery: MediaQueryList | null = null;
   private suppressTouchClick = false;
 
   readonly content = this.websiteContent.services;
   readonly activeIndex = signal(1);
   readonly scrollHighlight = signal(false);
   readonly indicatorHover = signal(0);
+  readonly compactCarousel = signal(false);
   readonly loadingServiceId = this.navigation.loadingServiceId;
 
   readonly visibleItems = computed(() =>
@@ -52,17 +55,48 @@ export class Services {
 
   readonly itemCount = computed(() => this.visibleItems().length);
 
+  readonly showCarousel = computed(() =>
+    this.itemCount() >= 5 || (this.compactCarousel() && this.itemCount() >= 3)
+  );
+
 /**
-*Initializes observation of the active carousel preview.
+*Receives changes to the responsive carousel breakpoint.
+*@param event - Media query change event.
+*/
+  private readonly onBreakpointChange = (event: MediaQueryListEvent): void => {
+    this.compactCarousel.set(event.matches);
+  };
+
+/**
+*Initializes carousel observation and responsive breakpoint tracking.
 */
   constructor() {
     afterRenderEffect(() => {
       this.activeIndex();
+      this.showCarousel();
       this.observePreview(
         this.section()?.nativeElement.querySelector(PREVIEW_SELECTOR) ?? null
       );
     });
-    this.destroyRef.onDestroy(() => this.observer?.disconnect());
+    afterNextRender(() => this.listenBreakpoint());
+    this.destroyRef.onDestroy(() => this.cleanup());
+  }
+
+/**
+*Starts observing the compact carousel breakpoint.
+*/
+  private listenBreakpoint(): void {
+    this.mediaQuery = window.matchMedia(COMPACT_BREAKPOINT);
+    this.compactCarousel.set(this.mediaQuery.matches);
+    this.mediaQuery.addEventListener('change', this.onBreakpointChange);
+  }
+
+/**
+*Releases listeners and observers when the component is destroyed.
+*/
+  private cleanup(): void {
+    this.observer?.disconnect();
+    this.mediaQuery?.removeEventListener('change', this.onBreakpointChange);
   }
 
 /**
@@ -99,6 +133,11 @@ export class Services {
 *@returns Relative carousel position.
 */
   private normalizePosition(offset: number): number {
+    if (this.compactCarousel()) {
+      if (offset === 0) return 0;
+      if (offset === 1) return 1;
+      return offset === this.itemCount() - 1 ? -1 : 3;
+    }
     if (offset <= 2) return offset;
     if (offset >= this.itemCount() - 2) return offset - this.itemCount();
     return 3;
@@ -286,7 +325,7 @@ export class Services {
   @HostListener('document:keydown', ['$event'])
   onKeydown(event: KeyboardEvent): void {
     if (this.loadingServiceId() !== null) return;
-    if (this.itemCount() < 5 || this.isTyping(event)) return;
+    if (this.itemCount() < 3 || !this.showCarousel() || this.isTyping(event)) return;
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     if (!this.isKeyboardActive(event)) return;
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;

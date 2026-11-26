@@ -5,6 +5,7 @@
 @use './scss/carousel';
 @use './scss/image-frame';
 @use './scss/card-hover';
+@use './scss/responsive' as responsive;
 
 .services {
     padding-block: 24px;
@@ -146,21 +147,9 @@
         background: #777;
         transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
     }
-}
 
-@media (max-width: 767px) {
-    .services__container {
-        padding-inline: 20px;
-    }
-
-    :is(.single__heading, .grid__heading, .carousel__heading) {
-        h2 {
-            font-size: 36px;
-        }
-
-        p {
-            font-size: 18px;
-        }
+    &__count {
+        display: none;
     }
 }
 
@@ -169,3 +158,5 @@
         transition: none;
     }
 }
+
+@include responsive.apply;

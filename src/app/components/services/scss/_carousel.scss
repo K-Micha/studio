@@ -71,10 +71,4 @@
     &__arrow {
         transition: opacity 300ms ease, visibility 300ms ease;
     }
-
-    @media (max-width: 767px) {
-        &__list {
-            min-height: 560px;
-        }
-    }
 }
