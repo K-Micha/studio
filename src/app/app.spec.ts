@@ -1,10 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 import { App } from './app';
 
+/**
+*Tests application initialization and hero rendering.
+*/
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [App],
+      imports: [App]
     }).compileComponents();
   });
 
@@ -14,10 +17,15 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render title', async () => {
+  it('should render the hero heading', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
+
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, studio');
+    const heading = compiled.querySelector('h1');
+
+    expect(heading).toBeTruthy();
+    expect(heading?.textContent).toContain('I enhance beauty.');
+    expect(heading?.textContent).toContain('I reveal confidence.');
   });
 });

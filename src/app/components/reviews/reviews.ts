@@ -52,9 +52,10 @@ export class Reviews implements AfterViewInit, OnDestroy {
   ngAfterViewInit(): void {
     const element = this.section?.nativeElement;
     if (!element) return;
+    this.updateWidth();
+    if (typeof ResizeObserver === 'undefined') return;
     this.resizeObserver = new ResizeObserver(() => this.updateWidth());
     this.resizeObserver.observe(element);
-    this.updateWidth();
   }
 
 /**
