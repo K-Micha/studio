@@ -2,7 +2,7 @@
 *Defines the demo content for freelancer websites.
 */
 export const FREELANCER_CONTENT = {
-  logo: 'assets/img/L&S-Monogram.png',
+  logo: 'assets/img/L&S-Monogram.webp',
   name: 'LISA SCHÖNFELD',
   subtitle: 'MAKE-UP ARTISTIN',
 
@@ -55,7 +55,7 @@ export const FREELANCER_CONTENT = {
     ]
   },
   about: {
-      image: 'assets/img/lisa.png',
+      image: 'assets/img/lisa.webp',
       eyebrow: 'ABOUT ME',
       title: "Hi, I'm Lisa",
       description: "I'm a freelance makeup artist with a passion for beauty, individuality and creative expression. I create personalized looks that highlight your natural beauty and reflect your personality – with attention to detail, high-quality products and a professional, relaxed approach.",

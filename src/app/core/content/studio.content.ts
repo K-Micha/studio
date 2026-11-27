@@ -2,13 +2,13 @@
 *Defines the demo content for studio websites.
 */
 export const STUDIO_CONTENT = {
-  logo: 'assets/img/L&S-Monogram.png',
+  logo: 'assets/img/L&S-Monogram.webp',
   name: 'STUDIO DEMO',
   subtitle: 'HAIR & BEAUTY',
 
   hero: {
     layout: 'layer' as const,
-    image: 'assets/img/hero.png',
+    image: 'assets/img/hero.webp',
     backgroundColor: 'rgb(14, 10, 7)',
     textColor: '#F5EEE5',
     label: '',

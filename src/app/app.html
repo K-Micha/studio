@@ -15,10 +15,23 @@
 <app-icons />
 
 @if (isHome() && mode.freelancer()) {
+@defer (on viewport) {
 <app-services />
+} @placeholder {
+<div class="services-placeholder" style="min-height: 600px"></div>
+}
+
+@defer (on viewport) {
 <app-about-me />
+} @placeholder {
+<div class="about-placeholder" style="min-height: 450px"></div>
+}
+
+@defer (on viewport) {
 <app-reviews />
-<!-- Freelancer: services -->
+} @placeholder {
+<div class="reviews-placeholder" style="min-height: 500px"></div>
+}
 }
 
 <router-outlet />
