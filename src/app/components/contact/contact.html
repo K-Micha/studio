@@ -1,1 +1,56 @@
-<p>contact works!</p>
+@if (contact(); as data) {
+<section class="contact">
+    <div class="contact__container">
+        <p class="contact__eyebrow">{{ data.eyebrow }}</p>
+
+        <div class="contact__layout">
+            <div class="contact__intro">
+                <h2 class="contact__title">{{ data.title }}</h2>
+                <p class="contact__description">{{ data.description }}</p>
+            </div>
+
+            @if (data.infoItems.length) {
+            <div class="contact__info">
+                @for (item of data.infoItems; track item.id) {
+                @if (item.enabled) {
+                <div class="contact__info-item">
+                    <span class="contact__info-icon">
+                        <!-- Icon -->
+                    </span>
+
+                    <div class="contact__info-text">
+                        <h3>{{ item.label }}</h3>
+                        <p>{{ item.value }}</p>
+
+                        @if (item.note) {
+                        <span>{{ item.note }}</span>
+                        }
+                    </div>
+                </div>
+                }
+                }
+            </div>
+            }
+
+            @if (data.cta.enabled) {
+            <div class="contact__ai">
+                <span class="contact__ai-icon">
+                    <!-- Icon -->
+                </span>
+
+                <div class="contact__ai-content">
+                    <button class="contact__button" type="button">
+                        {{ data.cta.title }}
+                    </button>
+
+                    <div class="contact__ai-text">
+                        <p>{{ data.cta.description }}</p>
+                        <span><!-- Info-Icon --></span>
+                    </div>
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+</section>
+}

@@ -1,37 +1,46 @@
-<div class="website-background" [style.background-color]="content.hero().backgroundColor"
-  [style.color]="content.hero().textColor">
-
+<div
+  class="website-background"
+  [style.background-color]="content.hero().backgroundColor"
+  [style.color]="content.hero().textColor"
+>
   <app-header />
   <app-demo-aside />
 
   @if (isHome()) {
-  <main>
-    <app-hero />
-  </main>
+    <main>
+      <app-hero />
+    </main>
   }
-
 </div>
 
 <app-icons />
 
 @if (isHome() && mode.freelancer()) {
-@defer (on viewport) {
-<app-services />
-} @placeholder {
-<div class="services-placeholder" style="min-height: 600px"></div>
-}
 
-@defer (on viewport) {
-<app-about-me />
-} @placeholder {
-<div class="about-placeholder" style="min-height: 450px"></div>
-}
+  @defer (on viewport) {
+    <app-services />
+  } @placeholder {
+    <div class="services-placeholder" style="min-height: 600px"></div>
+  }
 
-@defer (on viewport) {
-<app-reviews />
-} @placeholder {
-<div class="reviews-placeholder" style="min-height: 500px"></div>
-}
+  @defer (on viewport) {
+    <app-about-me />
+  } @placeholder {
+    <div class="about-placeholder" style="min-height: 450px"></div>
+  }
+
+  @defer (on viewport) {
+    <app-reviews />
+  } @placeholder {
+    <div class="reviews-placeholder" style="min-height: 500px"></div>
+  }
+
+  @defer (on viewport) {
+    <app-contact />
+  } @placeholder {
+    <div class="contact-placeholder" style="min-height: 300px"></div>
+  }
+
 }
 
 <router-outlet />

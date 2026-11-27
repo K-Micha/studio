@@ -66,5 +66,31 @@ export const FREELANCER_CONTENT = {
                         Whether it's your wedding day, a professional photoshoot or a
                         special occasion, I approach every project with creativity,
                         precision and a genuine passion for makeup artistry.`
+  },
+      contact: {
+      eyebrow: 'CONTACT',
+      title: 'Get in Touch',
+      description: "Let's create your perfect look. Feel free to reach out – I’m here for your questions, ideas and bookings.",
+      infoItems: [
+      {
+        id: 'location',
+        enabled: true,
+        label: 'Service Area',
+        value: 'Salzburg & Surroundings',
+        note: '(further locations on request)'
+      },
+      {
+        id: 'phone',
+        enabled: true,
+        label: 'Phone (optional)',
+        value: '+43 676 12345678',
+        note: ''
+      }
+    ],
+      cta: {
+        enabled: true,
+        title: 'START AI CONSULTATION',
+        description: 'Ask questions, get recommendations and plan your look with my AI assistant.'
+    }
   }
 };
