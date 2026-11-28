@@ -49,3 +49,5 @@ Thumbs.db
 
 # Proprietary StudioFlow license and AI usage restrictions
 /src/app/license.ts
+
+/src/app/animations/touch/touch.motion.json
