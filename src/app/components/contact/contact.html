@@ -1,10 +1,9 @@
 @if (contact(); as data) {
 <section class="contact">
     <div class="contact__container">
-        <p class="contact__eyebrow">{{ data.eyebrow }}</p>
-
         <div class="contact__layout">
             <div class="contact__intro">
+                <p class="contact__eyebrow">{{ data.eyebrow }}</p>
                 <h2 class="contact__title">{{ data.title }}</h2>
                 <p class="contact__description">{{ data.description }}</p>
             </div>
@@ -15,7 +14,14 @@
                 @if (item.enabled) {
                 <div class="contact__info-item">
                     <span class="contact__info-icon">
-                        <!-- Icon -->
+                        @switch (item.id) {
+                        @case ('location') {
+                        <app-map-pin />
+                        }
+                        @case ('phone') {
+                        <app-phone />
+                        }
+                        }
                     </span>
 
                     <div class="contact__info-text">
@@ -35,7 +41,7 @@
             @if (data.cta.enabled) {
             <div class="contact__ai">
                 <span class="contact__ai-icon">
-                    <!-- Icon -->
+                    <app-message-circle />
                 </span>
 
                 <div class="contact__ai-content">
@@ -44,8 +50,12 @@
                     </button>
 
                     <div class="contact__ai-text">
-                        <p>{{ data.cta.description }}</p>
-                        <span><!-- Info-Icon --></span>
+                        <p>
+                            {{ data.cta.description }}
+                            <span class="contact__ai-info">
+                                <app-info />
+                            </span>
+                        </p>
                     </div>
                 </div>
             </div>

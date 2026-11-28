@@ -1,13 +1,17 @@
 
 import { Component, inject } from '@angular/core';
 import { WebsiteContentService } from '../../core/website-content.service';
+import { MapPin } from '../../shared/icons/map-pin/map-pin';
+import { Phone } from '../../shared/icons/phone/phone';
+import { MessageCircle } from '../../shared/icons/message-circle/message-circle';
+import { Info } from '../../shared/icons/info/info';
 
 /**
 *Displays the configured contact information.
 */
 @Component({
   selector: 'app-contact',
-  imports: [],
+  imports: [MapPin, Phone, MessageCircle, Info],
   templateUrl: './contact.html',
   styleUrl: './contact.scss'
 })

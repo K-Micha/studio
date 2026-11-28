@@ -9,18 +9,10 @@
         box-sizing: border-box;
     }
 
-    &__eyebrow {
-        margin: 0 0 12px;
-        font-size: 16px;
-        font-weight: 500;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-    }
-
     &__layout {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        align-items: start;
+        align-items: stretch;
     }
 
     &__intro,
@@ -33,10 +25,19 @@
         padding-right: 40px;
     }
 
+    &__eyebrow {
+        margin: 0 0 12px;
+        font-size: 16px;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+    }
+
     &__title {
         margin: 0 0 16px;
         font-size: 48px;
         font-weight: 500;
+        font-style: italic;
         line-height: 1.1;
     }
 
@@ -52,6 +53,7 @@
         position: relative;
         display: flex;
         flex-direction: column;
+        justify-content: center;
         gap: 24px;
         padding: 0 40px;
 
@@ -77,11 +79,19 @@
     &__info-item {
         display: flex;
         align-items: flex-start;
-        gap: 16px;
+        gap: 12px;
     }
 
     &__info-icon {
+        display: flex;
         flex: 0 0 28px;
+        align-items: center;
+        justify-content: center;
+        padding-top: 3px;
+    }
+
+    &__info-item:first-child &__info-icon {
+        padding-top: 20px;
     }
 
     &__info-text {
@@ -110,12 +120,21 @@
     &__ai {
         display: flex;
         align-items: flex-start;
-        gap: 20px;
+        gap: 16px;
         padding-left: 40px;
     }
 
     &__ai-icon {
-        flex: 0 0 32px;
+        display: flex;
+        flex: 0 0 44px;
+        align-items: center;
+        justify-content: center;
+        height: 43px;
+
+        app-message-circle {
+            width: 40px;
+            height: 40px;
+        }
     }
 
     &__ai-content {
@@ -166,9 +185,6 @@
     }
 
     &__ai-text {
-        display: flex;
-        align-items: center;
-        gap: 8px;
         margin-top: 16px;
 
         p {
@@ -176,6 +192,14 @@
             font-size: 18px;
             line-height: 1.5;
         }
+    }
+
+    &__ai-info {
+        display: inline-flex;
+        align-items: center;
+        vertical-align: middle;
+        margin-left: 4px;
+        white-space: nowrap;
     }
 
     @media (prefers-reduced-motion: reduce) {
