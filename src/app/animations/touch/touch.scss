@@ -4,6 +4,9 @@
 :host {
     --touch-trail: #9a9a9a;
     --touch-ink: #dddddd;
+    --touch-highlight: rgba(255, 255, 255, 0.45);
+    --touch-shadow: rgba(0, 0, 0, 0.65);
+    --touch-depth: rgba(0, 0, 0, 0.4);
 
     display: block;
 }
@@ -57,7 +60,7 @@
 
         path {
             fill: none;
-            stroke-width: 21;
+            stroke-width: 25;
             stroke-linecap: butt;
             stroke-linejoin: miter;
         }
@@ -71,10 +74,16 @@
 
     &__gold {
         stroke: var(--touch-trail);
+
+        filter:
+            drop-shadow(-1px -1px 0 var(--touch-highlight)) drop-shadow(1px 2px 1px var(--touch-shadow)) drop-shadow(0 3px 4px var(--touch-depth));
     }
 
     &__ink {
         stroke: var(--touch-ink);
+
+        filter:
+            drop-shadow(-1px -1px 0 var(--touch-highlight)) drop-shadow(1px 2px 1px var(--touch-shadow)) drop-shadow(0 2px 3px var(--touch-depth));
     }
 
     &__writing {
@@ -86,16 +95,23 @@
         white-space: nowrap;
         text-align: center;
         color: var(--touch-ink);
+
         font-family:
             'Segoe Script',
             'Brush Script MT',
             'Segoe UI',
             sans-serif;
+
         font-size: 6px;
         font-style: italic;
-        font-weight: 500;
+        font-weight: 700;
         line-height: 1.2;
         letter-spacing: 0.1px;
+
+        text-shadow:
+            -0.3px -0.3px 0 var(--touch-highlight),
+            0.5px 0.5px 0 var(--touch-shadow),
+            1px 2px 2px var(--touch-depth);
 
         transform: scale(var(--touch-text-scale));
         transform-origin: center top;
@@ -103,14 +119,27 @@
         clip-path: inset(0 calc(100% - var(--touch-reveal)) 0 0);
 
         &[dir='rtl'] {
-            font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+            font-family:
+                'Segoe UI',
+                Tahoma,
+                Arial,
+                sans-serif;
+
             font-style: normal;
             letter-spacing: 0;
+
             clip-path: inset(0 0 0 calc(100% - var(--touch-reveal)));
         }
     }
 
     @media (prefers-reduced-motion: reduce) {
         transition: none;
+    }
+}
+
+@media (min-width: 951px) and (max-width: 1440px) {
+    .touch {
+        transform: scale(1.4);
+        transform-origin: center bottom;
     }
 }

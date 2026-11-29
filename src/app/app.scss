@@ -2,3 +2,24 @@
     position: relative;
     background-color: #1c1714;
 }
+
+.website-main {
+    position: relative;
+
+    &__touch {
+        position: absolute;
+        bottom: 44px;
+        left: 50%;
+        z-index: 2;
+        transform: translateX(-50%);
+        pointer-events: none;
+    }
+}
+
+
+@media (min-height: 1301px) {
+    .website-main__touch {
+        opacity: 0;
+        pointer-events: none;
+    }
+}

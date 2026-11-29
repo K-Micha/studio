@@ -73,6 +73,7 @@ export class Touch implements AfterViewInit, OnChanges, OnDestroy {
   private writingRef!: ElementRef<HTMLElement>;
 
   private readonly platformId = inject(PLATFORM_ID);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private paths!: Record<PathKey, SVGPathElement>;
   private lengths!: Record<PathKey, number>;
   private movement!: Record<MotionKey, Curve>;
@@ -80,6 +81,7 @@ export class Touch implements AfterViewInit, OnChanges, OnDestroy {
   private frameId = 0;
   private time = 0;
   private lastFrame = 0;
+  private running = false;
   private reducedMotion = false;
 
   get accessibleLabel(): string {
@@ -98,7 +100,9 @@ export class Touch implements AfterViewInit, OnChanges, OnDestroy {
     this.initMovement();
     this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.restart();
-    if (!this.reducedMotion) this.frameId = requestAnimationFrame(this.tick);
+    window.addEventListener('scroll', this.syncPlayback, { passive: true });
+    window.addEventListener('resize', this.syncPlayback);
+    this.syncPlayback();
   }
 
 /**Restarts the animation when the language changes.*/
@@ -106,9 +110,41 @@ export class Touch implements AfterViewInit, OnChanges, OnDestroy {
     if (this.paths) this.restart();
   }
 
-/**Cancels the animation on component destruction.*/
+/**Releases browser listeners and stops playback.*/
   ngOnDestroy(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+    window.removeEventListener('scroll', this.syncPlayback);
+    window.removeEventListener('resize', this.syncPlayback);
+    this.stop();
+  }
+
+/**Checks whether the first half of the Hero is active.*/
+  private readonly syncPlayback = (): void => {
+    const active = window.scrollY < window.innerHeight * 0.5;
+    this.host.nativeElement.style.visibility = active ? 'visible' : 'hidden';
+
+    if (!active) {
+      this.stop();
+      return;
+    }
+
+    if (!this.reducedMotion) this.start();
+  };
+
+/**Starts the repeating animation in the Hero.*/
+  private start(): void {
+    if (this.running) return;
+    this.running = true;
+    this.restart();
+    this.frameId = requestAnimationFrame(this.tick);
+  }
+
+/**Stops all scheduled animation frames.*/
+  private stop(): void {
+    this.running = false;
     if (this.frameId) cancelAnimationFrame(this.frameId);
+    this.frameId = 0;
+    this.lastFrame = 0;
   }
 
 /**Caches the original SVG paths and their lengths.*/
@@ -258,6 +294,7 @@ export class Touch implements AfterViewInit, OnChanges, OnDestroy {
 
 /**Advances playback using the browser frame clock.*/
   private readonly tick = (timestamp: number): void => {
+    if (!this.running) return;
     if (this.lastFrame) this.time += (timestamp - this.lastFrame) / 1000;
     this.lastFrame = timestamp;
     if (this.time >= DURATION) this.time %= DURATION;
