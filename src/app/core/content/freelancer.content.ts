@@ -92,5 +92,15 @@ export const FREELANCER_CONTENT = {
         title: 'START AI CONSULTATION',
         description: 'Ask questions, get recommendations and plan your look with my AI assistant.'
     }
-  }
+  },
+      socials: {
+        instagram: 'https://www.instagram.com/',
+        tiktok: 'https://www.tiktok.com/',
+        pinterest: 'https://www.pinterest.com/',
+        linkedin: '',
+        youtube: '',
+        behance: '',
+        facebook: '',
+        threads: ''
+},
 };

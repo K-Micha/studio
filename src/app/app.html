@@ -7,15 +7,18 @@
   <main class="website-main">
     <app-hero />
 
+    @if (mode.freelancer()) {
+    <div class="website-main__social">
+      <app-icons [platforms]="['instagram', 'tiktok', 'pinterest']" />
+    </div>
+    }
+
     <div class="website-main__touch">
       <app-touch />
     </div>
   </main>
   }
 </div>
-
-
-<app-icons />
 
 @if (isHome() && mode.freelancer()) {
 
