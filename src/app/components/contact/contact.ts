@@ -1,4 +1,3 @@
-
 import { Component, inject } from '@angular/core';
 import { WebsiteContentService } from '../../core/website-content.service';
 import { MapPin } from '../../shared/icons/map-pin/map-pin';
