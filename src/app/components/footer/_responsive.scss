@@ -1,0 +1,114 @@
+@mixin styles {
+    @media (max-width: 950px) {
+        .footer {
+            &__container {
+                padding: 8px 5% 24px;
+            }
+
+            &__layout {
+                grid-template-columns: minmax(0, 1fr);
+                grid-template-areas:
+                    "social"
+                    "brand"
+                    "legal"
+                    "design";
+                justify-items: center;
+                row-gap: 24px;
+            }
+
+            &__brand {
+                align-items: center;
+                text-align: center;
+            }
+
+            &__design {
+                justify-self: center;
+            }
+
+            &__legal {
+                justify-content: center;
+            }
+
+            &__social-area {
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                flex-wrap: nowrap;
+            }
+
+            &__icons-primary {
+                justify-content: center;
+                order: 2;
+            }
+
+            &__drawer {
+                grid-template-columns: minmax(0, 1fr);
+                grid-template-rows: 0fr;
+                width: 100%;
+                margin: 0;
+                margin-bottom: calc(var(--footer-icon-gap) * -1);
+                order: 1;
+                transition:
+                    grid-template-rows 350ms ease,
+                    margin-bottom 350ms ease,
+                    opacity 250ms ease,
+                    visibility 350ms;
+            }
+
+            &__drawer-content {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                align-content: center;
+                min-width: 0;
+                min-height: 0;
+                overflow: hidden;
+            }
+
+            &__drawer--expanded {
+                grid-template-rows: 1fr;
+                margin-bottom: 0;
+            }
+        }
+    }
+
+    @media (max-width: 600px) {
+        .footer {
+            &__container {
+                padding: 8px 20px 20px;
+            }
+
+            &__layout {
+                row-gap: 20px;
+            }
+
+            &__brand {
+                gap: 4px;
+            }
+
+            &__legal {
+                gap: 20px;
+            }
+        }
+    }
+
+    @media (max-width: 400px) {
+        .footer {
+            --footer-icon-gap: 10px;
+
+            &__container {
+                padding: 8px 16px 20px;
+            }
+
+            &__layout {
+                row-gap: 16px;
+            }
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .footer__drawer {
+            transition: none;
+        }
+    }
+}

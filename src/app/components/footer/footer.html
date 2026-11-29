@@ -1,1 +1,68 @@
-<p>Footer works</p>
+<footer class="footer">
+    <app-contact />
+
+    <div class="footer__container">
+        <div class="footer__layout">
+
+            <div class="footer__brand">
+                <p class="footer__copyright">© {{ year }} {{ name() }}</p>
+                <span class="footer__subtitle">{{ subtitle() }}</span>
+            </div>
+
+            <a class="footer__design" href="https://michael-a-kuehn.de/" target="_blank" rel="noopener noreferrer"
+                title="Webdesign entdecken" aria-label="Webdesign entdecken">
+
+                <span>Webdesign</span>
+                <span aria-hidden="true">↗</span>
+            </a>
+
+            @if (platforms().length > 0) {
+            <div class="footer__social-area">
+
+                <div class="footer__icons-primary">
+
+                    @for (platform of primaryPlatforms(); track platform) {
+                    <div class="footer__icon-slot">
+                        <app-icons [platforms]="[platform]" [links]="socialLinks()" />
+                    </div>
+                    }
+
+                    @if (hiddenCount() > 0) {
+                    <button class="footer__more" type="button" [attr.aria-expanded]="expanded()" [attr.aria-label]="expanded()
+                            ? 'Weitere Social-Media-Kanäle einklappen'
+                            : hiddenCount() + ' weitere Social-Media-Kanäle anzeigen'" (click)="toggleIcons()">
+
+                        <app-more-icons [count]="hiddenCount()" />
+                    </button>
+                    }
+
+                </div>
+
+                @if (hiddenCount() > 0) {
+                <div class="footer__drawer" [class.footer__drawer--expanded]="expanded()"
+                    [attr.aria-hidden]="!expanded()" [attr.inert]="expanded() ? null : ''">
+
+                    <div class="footer__drawer-content">
+
+                        @for (platform of extraPlatforms(); track platform) {
+                        <div class="footer__icon-slot">
+                            <app-icons [platforms]="[platform]" [links]="socialLinks()" />
+                        </div>
+                        }
+
+                    </div>
+                </div>
+                }
+
+            </div>
+            }
+
+            <nav class="footer__legal" aria-label="Rechtliche Informationen">
+
+                <a href="/impressum">Impressum</a>
+                <a href="/datenschutz">Datenschutz</a>
+            </nav>
+
+        </div>
+    </div>
+</footer>

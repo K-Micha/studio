@@ -1,23 +1,25 @@
-<div class="website-background" [style.background-color]="content.hero().backgroundColor"
-  [style.color]="content.hero().textColor">
-  <app-header />
-  <app-demo-aside />
+<div class="website-background"
+    [style.background-color]="content.hero().backgroundColor"
+    [style.color]="content.hero().textColor">
 
-  @if (isHome()) {
-  <main class="website-main">
-    <app-hero />
+    <app-header />
+    <app-demo-aside />
 
-    @if (mode.freelancer()) {
-    <div class="website-main__social">
-      <app-icons [platforms]="['instagram', 'tiktok', 'pinterest']" />
-    </div>
+    @if (isHome()) {
+    <main class="website-main">
+        <app-hero />
+
+        @if (mode.freelancer()) {
+        <div class="website-main__social">
+            <app-icons [platforms]="['instagram', 'tiktok', 'pinterest']" />
+        </div>
+        }
+
+        <div class="website-main__touch">
+            <app-touch />
+        </div>
+    </main>
     }
-
-    <div class="website-main__touch">
-      <app-touch />
-    </div>
-  </main>
-  }
 </div>
 
 @if (isHome() && mode.freelancer()) {
@@ -41,7 +43,7 @@
 }
 
 @defer (on viewport) {
-<app-contact />
+<app-footer />
 } @placeholder {
 <div class="contact-placeholder" style="min-height: 300px"></div>
 }
@@ -49,5 +51,3 @@
 }
 
 <router-outlet />
-
-<app-footer />
