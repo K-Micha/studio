@@ -4,6 +4,16 @@
 .contact {
     width: 100%;
 
+    &__button {
+        &--text {
+            white-space: nowrap;
+            font-weight: 600;
+            font-size: 18px;
+            text-shadow: 1px 1px 4px #1413132e;
+            color: color-mix(in srgb, #866334 30%, #C4AA7F 70%);
+        }
+    }
+
     &__container {
         width: 100%;
         padding: 40px;
