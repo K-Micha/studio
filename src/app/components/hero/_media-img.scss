@@ -1,4 +1,7 @@
+$side-layout: '(min-width: 700px) and (min-aspect-ratio: 17/20)';
+
 .hero {
+
     @media (min-width: 951px) {
         &--portrait {
             .hero {
@@ -24,50 +27,190 @@
 
     @media (max-width: 950px) {
         &.hero--portrait {
-            display: flex;
-            flex-direction: column;
-            height: auto;
-            min-height: min(100dvh, 1100px);
+            --portrait-ratio: 1.15;
+            --portrait-share: 0.80;
+            --face-x: 0.60;
+            --face-target: 70cqw;
+            --portrait-max-w: 210cqw;
+            --hero-bg: #100d08;
+            --hero-scrim: 16, 13, 8;
+            --portrait-fade: 78%;
+
+            @media (min-width: 700px) {
+                --face-target: 75cqw;
+            }
+
+            @media #{$side-layout} {
+                --portrait-share: 1;
+                --portrait-fade: 100%;
+            }
+
+            @media (max-width: 750px) {
+                --portrait-share: 0.70;
+                --portrait-max-w: 185cqw;
+                --face-target: 68cqw;
+                --portrait-fade: 82%;
+            }
+
+            --portrait-w: min(calc(100cqh * var(--portrait-share) * var(--portrait-ratio)),
+                var(--portrait-max-w));
+
+            --portrait-h: calc(var(--portrait-w) / var(--portrait-ratio));
+
+            container-type: size;
+            height: 100dvh;
+            min-height: 36rem;
+            max-height: 1300px;
+            overflow: hidden;
+            background-color: var(--hero-bg);
+
+            &::after {
+                content: '';
+                position: absolute;
+                inset: 0;
+                z-index: 0;
+                pointer-events: none;
+
+                background: linear-gradient(to top,
+                        rgba(var(--hero-scrim), 1) 0%,
+                        rgba(var(--hero-scrim), 0.85) 18%,
+                        rgba(var(--hero-scrim), 0.20) 32%,
+                        rgba(var(--hero-scrim), 0) 48%);
+
+                @media #{$side-layout} {
+                    background: none;
+                }
+
+                @media (max-width: 750px) {
+                    background: linear-gradient(to top,
+                            rgba(var(--hero-scrim), 1) 0%,
+                            rgba(var(--hero-scrim), 0.70) 20%,
+                            rgba(var(--hero-scrim), 0) 40%);
+                }
+            }
 
             .hero {
                 &__portrait {
-                    position: static;
-                    flex: none;
-                    width: 100%;
-                    height: min(60dvh, 660px);
-                    background-color: #39271f;
-                    object-fit: contain;
-                    object-position: 70% bottom;
+                    position: absolute;
+                    top: 0;
+                    right: auto;
 
-                    @media (max-aspect-ratio: 3/4) {
-                        object-fit: cover;
-                        object-position: 52% bottom;
+                    left: calc(var(--face-target) - var(--face-x) * var(--portrait-w));
+
+                    width: auto;
+                    height: var(--portrait-h);
+                    max-width: none;
+                    max-height: none;
+                    aspect-ratio: auto;
+                    object-fit: contain;
+                    object-position: center top;
+                    background-color: transparent;
+
+                    -webkit-mask-image: linear-gradient(to bottom,
+                            #000 0%,
+                            #000 var(--portrait-fade),
+                            transparent 100%);
+
+                    mask-image: linear-gradient(to bottom,
+                            #000 0%,
+                            #000 var(--portrait-fade),
+                            transparent 100%);
+
+                    @media #{$side-layout} {
+                        height: 100%;
+                        -webkit-mask-image: none;
+                        mask-image: none;
+                    }
+
+                    @media (max-width: 750px) {
+                        height: var(--portrait-h);
+
+                        -webkit-mask-image: linear-gradient(to bottom,
+                                #000 0%,
+                                #000 var(--portrait-fade),
+                                transparent 100%);
+
+                        mask-image: linear-gradient(to bottom,
+                                #000 0%,
+                                #000 var(--portrait-fade),
+                                transparent 100%);
                     }
                 }
 
                 &__content {
-                    position: static;
+                    position: absolute;
+                    z-index: 1;
+                    top: auto;
+                    bottom: 0;
+                    left: 0;
                     width: 100%;
-                    padding: clamp(1.25rem, 4.5dvh, 3rem) clamp(1.25rem, 6cqw, 3rem);
+                    height: auto;
+                    padding: 0 6cqw 7rem;
                     justify-content: flex-start;
-                    gap: clamp(0.65rem, 1.7dvh, 1.125rem);
+                    gap: 1rem;
                     overflow-wrap: anywhere;
+                    text-shadow: 0 1px 14px rgba(0, 0, 0, 0.45);
+
+                    @media #{$side-layout} {
+                        top: calc(86px + 10dvh);
+                        bottom: auto;
+                        width: 46cqw;
+                        padding: 0 1rem 0 6cqw;
+                        gap: 1.5rem;
+                    }
+
+                    @media (max-width: 750px) {
+                        top: auto;
+                        bottom: 0;
+                        width: 100%;
+                        padding: 0 6cqw 7rem;
+                        gap: 1rem;
+                    }
                 }
 
                 &__label {
-                    font-size: clamp(0.9375rem, 4.2cqw, 1.25rem);
+                    font-size: 1.25rem;
                 }
 
                 &__title {
                     max-width: 100%;
-                    font-size: clamp(1.875rem, 9.5cqw, 4rem);
+                    font-size: 4rem;
                     line-height: 1.04;
+
+                    @media #{$side-layout} {
+                        font-size: 3.5rem;
+                        line-height: 1.02;
+                    }
+
+                    @media (max-width: 750px) {
+                        font-size: 3rem;
+                    }
+
+                    @media (max-width: 550px) {
+                        font-size: 2.5rem;
+                    }
+
+                    @media (max-width: 400px) {
+                        font-size: 2rem;
+                    }
                 }
 
                 &__desc {
                     max-width: 39ch;
-                    font-size: clamp(1.0625rem, 4.65cqw, 1.5rem);
+                    font-size: 1.5rem;
                     white-space: normal;
+
+                    @media #{$side-layout} {
+                        max-width: 32ch;
+                    }
+
+                    @media (max-width: 750px) {
+                        font-size: 1.25rem;
+                    }
+
+                    @media (max-width: 400px) {
+                        font-size: 1.125rem;
+                    }
                 }
 
                 &__socials:empty {
