@@ -1,0 +1,55 @@
+<dialog class="chat" aria-labelledby="chat-title">
+    <header class="chat__header">
+        <div class="chat__header-wrapper">
+            <div class="chat__branding">
+                <span class="chat__icon">icon</span>
+            </div>
+
+            <div class="chat__heading">
+                <h2 class="chat__title" id="chat-title">
+                    AI Consultation
+                </h2>
+            </div>
+
+            <div class="chat__controls">
+                <button class="chat__btn chat__btn--minimize" type="button">
+                    Minimize
+                </button>
+
+                <button class="chat__btn chat__btn--close" type="button">
+                    Close
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="chat__selection">
+        <p class="chat__welcome">
+            How can I help you today?
+        </p>
+
+        <div class="chat__options">
+            <button class="chat__option" type="button">
+                Appointment
+            </button>
+
+            <button class="chat__option" type="button">
+                Technical Support
+            </button>
+        </div>
+    </div>
+
+    <div class="chat__msgs" role="log">
+
+    </div>
+
+    <footer class="chat__footer">
+        <form class="chat__form">
+            <textarea class="chat__input" aria-label="Message" placeholder="Type a message..."></textarea>
+
+            <button class="chat__btn chat__btn--send" type="submit">
+                Send
+            </button>
+        </form>
+    </footer>
+</dialog>

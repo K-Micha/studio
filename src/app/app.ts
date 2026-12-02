@@ -6,6 +6,8 @@ import { WebsiteModeService } from './core/website-mode.service';
 import { WebsiteContentService } from './core/website-content.service';
 import { SHARED_IMPORTS, FREELANCER_IMPORTS } from './imports';
 import { Reviews } from './components/reviews/reviews';
+import { ChatBubble } from './shared/chat/chat-bubble/chat-bubble';
+import { ChatOverlay } from './shared/chat/chat-overlay/chat-overlay';
 
 /**
 *Root component of the StudioFlow website.
@@ -15,8 +17,10 @@ import { Reviews } from './components/reviews/reviews';
   imports: [
     ...SHARED_IMPORTS,
     ...FREELANCER_IMPORTS,
-    Reviews
-  ],
+    Reviews,
+    ChatBubble,
+    ChatOverlay
+],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
