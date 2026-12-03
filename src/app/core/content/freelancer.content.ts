@@ -89,7 +89,6 @@ export const FREELANCER_CONTENT = {
     ],
       cta: {
         enabled: true,
-        title: 'START AI CONSULTATION',
         description: 'Ask questions, get recommendations and plan your look with my AI assistant.'
     }
   },
