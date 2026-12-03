@@ -12,3 +12,7 @@ app-root {
     margin: 0;
     padding: 0;
 }
+
+body:has(dialog.chat[open]) {
+    overflow: hidden;
+}

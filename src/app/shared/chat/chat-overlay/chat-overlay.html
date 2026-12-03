@@ -1,10 +1,6 @@
-<dialog class="chat" aria-labelledby="chat-title">
+<dialog class="chat" aria-labelledby="chat-title" #dialog (cancel)="onCancel($event)">
     <header class="chat__header">
         <div class="chat__header-wrapper">
-            <div class="chat__branding">
-                <span class="chat__icon">icon</span>
-            </div>
-
             <div class="chat__heading">
                 <h2 class="chat__title" id="chat-title">
                     AI Consultation
@@ -12,44 +8,91 @@
             </div>
 
             <div class="chat__controls">
-                <button class="chat__btn chat__btn--minimize" type="button">
-                    Minimize
+                <button class="chat__btn chat__btn--minimize" type="button" aria-label="Minimize chat"
+                    (click)="chat.minimize()">
+
+                    <svg class="chat__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M5 12H19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                    </svg>
                 </button>
 
-                <button class="chat__btn chat__btn--close" type="button">
-                    Close
+                <button class="chat__btn chat__btn--close" type="button" aria-label="Close chat" (click)="chat.close()">
+
+                    <svg class="chat__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" />
+                    </svg>
                 </button>
             </div>
         </div>
     </header>
 
+    @if (chatMode() === 'selection') {
     <div class="chat__selection">
         <p class="chat__welcome">
             How can I help you today?
         </p>
 
         <div class="chat__options">
-            <button class="chat__option" type="button">
+            <button class="chat__option" type="button" (click)="selectMode('appointment')">
                 Appointment
             </button>
 
-            <button class="chat__option" type="button">
+            <button class="chat__option" type="button" (click)="selectMode('support')">
                 Technical Support
             </button>
         </div>
     </div>
+    } @else {
+    <div class="chat__msgs" role="log" #msgs>
 
-    <div class="chat__msgs" role="log">
+        @if (chatMode() === 'appointment') {
+        <p class="chat__welcome">
+            How can I help you with your appointment?
+        </p>
+        } @else {
+        <p class="chat__welcome">
+            Please describe the technical issue you are experiencing.
+        </p>
+        }
 
     </div>
 
-    <footer class="chat__footer">
-        <form class="chat__form">
-            <textarea class="chat__input" aria-label="Message" placeholder="Type a message..."></textarea>
+    <footer class="chat__footer" [class.chat__footer--expanded]="inputExpanded()"
+        (transitionend)="onInputTransition($event)">
 
-            <button class="chat__btn chat__btn--send" type="submit">
-                Send
-            </button>
+        <form class="chat__form" (submit)="$event.preventDefault()">
+            <div class="chat__input-wrapper">
+                <textarea class="chat__input" aria-label="Message" placeholder="Type a message..."
+                    (focus)="expandInput()" (click)="expandInput()"></textarea>
+
+                <div class="chat__input-controls">
+
+                    @if (inputExpanded()) {
+                    <button class="chat__btn chat__btn--collapse" type="button" aria-label="Collapse input"
+                        (click)="collapseInput()">
+
+                        <svg class="chat__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M10 19H5Q2 19 2 16V5Q2 2 5 2H19Q22 2 22 5V11" stroke="currentColor"
+                                stroke-width="1.6" stroke-linecap="round" />
+
+                            <path d="M6 6L11 11M7 11H11V7" stroke="currentColor" stroke-width="1.6"
+                                stroke-linecap="round" stroke-linejoin="round" />
+
+                            <rect x="13" y="13" width="10" height="9" rx="2" fill="currentColor" />
+                        </svg>
+                    </button>
+                    }
+
+                    <button class="chat__btn chat__btn--send" type="submit" aria-label="Send message">
+                        <svg class="chat__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M22 2L15 22L11 13L2 9L22 2ZM22 2L11 13" stroke="currentColor" stroke-width="1.6"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
         </form>
     </footer>
+    }
 </dialog>
