@@ -17,7 +17,20 @@ import { ChatService } from '../../shared/chat/chat';
 })
 export class Contact {
   private readonly content = inject(WebsiteContentService);
+  private readonly chat = inject(ChatService);
 
   readonly contact = this.content.contact;
-  readonly chat = inject(ChatService);
+
+/**
+*Opens the chat and scrolls to the top on widescreen displays.
+*/
+  openChat(): void {
+    if (window.innerWidth < 2240 || window.scrollY === 0) {
+      this.chat.open();
+      return;
+    }
+
+    window.addEventListener('scrollend', () => this.chat.open(), { once: true });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 }

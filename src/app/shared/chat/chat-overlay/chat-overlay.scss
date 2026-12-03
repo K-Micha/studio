@@ -24,7 +24,16 @@
     }
 
     &::backdrop {
-        background-color: #00000066;
+        background: transparent !important;
+        backdrop-filter: none;
+
+        @media (max-width: 2239px) {
+            background: #00000066 !important;
+        }
+
+        @media (max-width: 760px) {
+            backdrop-filter: blur(4px);
+        }
     }
 
     &__header {
@@ -56,6 +65,13 @@
         gap: 8px;
     }
 
+    &__navigation {
+        display: flex;
+        align-items: center;
+        padding: 8px 16px 0;
+        flex-shrink: 0;
+    }
+
     &__icon {
         display: block;
         width: 20px;
@@ -82,6 +98,12 @@
         &--close {
             &:hover {
                 background-color: #ffffff20;
+            }
+        }
+
+        &--back {
+            &:hover {
+                background-color: #f0f0f0;
             }
         }
 
@@ -140,7 +162,7 @@
     &__msgs {
         flex: 1;
         min-height: 0;
-        padding: 16px 16px 24px;
+        padding: 8px 16px 24px;
         overflow-y: auto;
         overscroll-behavior: contain;
     }
@@ -229,10 +251,6 @@
         height: calc(100dvh - 128px);
         max-width: none;
         border-radius: 16px;
-
-        &::backdrop {
-            backdrop-filter: blur(4px);
-        }
     }
 
     @media (max-width: 480px) {
