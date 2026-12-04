@@ -55,11 +55,11 @@ export const FREELANCER_CONTENT = {
     ]
   },
   about: {
-      image: 'assets/img/lisa.webp',
-      eyebrow: 'ABOUT ME',
-      title: "Hi, I'm Lisa",
-      description: "I'm a freelance makeup artist with a passion for beauty, individuality and creative expression. I create personalized looks that highlight your natural beauty and reflect your personality – with attention to detail, high-quality products and a professional, relaxed approach.",
-      fullDescription: `Every client brings a unique personality and vision.
+    image: 'assets/img/lisa.webp',
+    eyebrow: 'ABOUT ME',
+    title: "Hi, I'm Lisa",
+    description: "I'm a freelance makeup artist with a passion for beauty, individuality and creative expression. I create personalized looks that highlight your natural beauty and reflect your personality – with attention to detail, high-quality products and a professional, relaxed approach.",
+    fullDescription: `Every client brings a unique personality and vision.
                         My goal is to create a look that feels authentic, beautiful and
                         comfortable. From the first consultation to the finishing touches,
                         I take the time to understand your wishes and bring them to life.
@@ -67,11 +67,11 @@ export const FREELANCER_CONTENT = {
                         special occasion, I approach every project with creativity,
                         precision and a genuine passion for makeup artistry.`
   },
-      contact: {
-      eyebrow: 'CONTACT',
-      title: 'Get in Touch',
-      description: "Let's create your perfect look. Feel free to reach out – I’m here for your questions, ideas and bookings.",
-      infoItems: [
+  contact: {
+    eyebrow: 'CONTACT',
+    title: 'Get in Touch',
+    description: "Let's create your perfect look. Feel free to reach out – I’m here for your questions, ideas and bookings.",
+    infoItems: [
       {
         id: 'location',
         enabled: true,
@@ -87,19 +87,19 @@ export const FREELANCER_CONTENT = {
         note: ''
       }
     ],
-      cta: {
-        enabled: true,
-        description: 'Ask questions, get recommendations and plan your look with my AI assistant.'
+    cta: {
+      enabled: true,
+      description: 'Use my AI assistant to describe your wishes, share your details and request an appointment.'
     }
   },
-      socials: {
-        instagram: 'https://www.instagram.com/',
-        tiktok: 'https://www.tiktok.com/',
-        pinterest: 'https://www.pinterest.com/',
-        linkedin: '',
-        youtube: '',
-        behance: '',
-        facebook: '',
-        threads: ''
-},
+  socials: {
+    instagram: 'https://www.instagram.com/',
+    tiktok: 'https://www.tiktok.com/',
+    pinterest: 'https://www.pinterest.com/',
+    linkedin: '',
+    youtube: '',
+    behance: '',
+    facebook: '',
+    threads: ''
+  },
 };
