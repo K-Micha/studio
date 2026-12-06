@@ -1,8 +1,10 @@
-@mixin styles {
-    @media (max-width: 950px) {
+@use 'functions' as fct;
+
+@mixin styles($icon-gap, $icon-gap-small) {
+    @media (max-width: fct.breakpoint(laptop)) {
         .footer {
             &__container {
-                padding: 8px 5% 24px;
+                padding: fct.size(8) 5% fct.size(24);
             }
 
             &__layout {
@@ -13,11 +15,16 @@
                     "legal"
                     "design";
                 justify-items: center;
-                row-gap: 24px;
+                row-gap: fct.size(24);
             }
 
             &__brand {
                 align-items: center;
+                text-align: center;
+            }
+
+            &__subtitle {
+                grid-column: 1 / -1;
                 text-align: center;
             }
 
@@ -46,7 +53,7 @@
                 grid-template-rows: 0fr;
                 width: 100%;
                 margin: 0;
-                margin-bottom: calc(var(--footer-icon-gap) * -1);
+                margin-bottom: -$icon-gap;
                 order: 1;
                 transition:
                     grid-template-rows 350ms ease,
@@ -72,36 +79,72 @@
         }
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: fct.breakpoint(tablet)) {
         .footer {
-            &__container {
-                padding: 8px 20px 20px;
+            &__copyright {
+                font-size: fct.font-size(18);
             }
 
-            &__layout {
-                row-gap: 20px;
-            }
-
-            &__brand {
-                gap: 4px;
-            }
-
-            &__legal {
-                gap: 20px;
+            &__subtitle,
+            &__design,
+            &__legal a {
+                font-size: fct.font-size(14);
             }
         }
     }
 
-    @media (max-width: 400px) {
+    @media (max-width: fct.breakpoint(mobile)) {
         .footer {
-            --footer-icon-gap: 10px;
-
             &__container {
-                padding: 8px 16px 20px;
+                padding: fct.size(8) fct.size(20) fct.size(20);
             }
 
             &__layout {
-                row-gap: 16px;
+                row-gap: fct.size(20);
+            }
+
+            &__brand {
+                gap: fct.size(4);
+            }
+
+            &__copyright {
+                font-size: fct.px-to-rem(15px);
+            }
+
+            &__subtitle,
+            &__design,
+            &__legal a {
+                font-size: fct.px-to-rem(13px);
+            }
+
+            &__legal {
+                gap: fct.size(20);
+            }
+        }
+    }
+
+    @media (max-width: fct.breakpoint(mobile-small)) {
+        .footer {
+            &__container {
+                padding: fct.size(8) fct.size(16) fct.size(20);
+            }
+
+            &__layout {
+                row-gap: fct.size(16);
+            }
+
+            &__social-area,
+            &__icons-primary,
+            &__drawer-content {
+                gap: $icon-gap-small;
+            }
+
+            &__drawer {
+                margin-bottom: -$icon-gap-small;
+            }
+
+            &__drawer--expanded {
+                margin-bottom: 0;
             }
         }
     }
