@@ -1,6 +1,5 @@
-@use '../../../scss/abstract/functions' as fct;
-@use '../../../scss/abstract/mixins' as mx;
-@use '../../../scss/abstract/variables' as var;
+@use 'functions' as fct;
+@use 'mixins' as mx;
 
 .profile {
     width: 100%;
@@ -39,10 +38,7 @@
     }
 
     &__content {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: flex-start;
+        @include mx.flex(column, center, flex-start);
         min-width: 0;
         max-width: 100%;
         gap: fct.size(16);
@@ -50,7 +46,7 @@
 
     &__eyebrow {
         margin: 0;
-        font-size: fct.px-to-rem(16px);
+        font-size: fct.font-size(16);
         font-weight: 500;
         letter-spacing: 0.12em;
         text-transform: uppercase;
@@ -68,7 +64,7 @@
         margin: 0;
         width: 100%;
         max-width: 65ch;
-        font-size: fct.px-to-rem(18px);
+        font-size: fct.font-size(18);
         font-weight: 400;
         line-height: 1.5;
         white-space: pre-line;
@@ -134,9 +130,8 @@
         white-space: nowrap;
         font-weight: 600;
         font-size: 18px;
-        text-shadow: 1px 1px 4px #1413132e;
-        color:
-            color-mix(in srgb, #866334 30%, #C4AA7F 70%);
+        text-shadow: 1px 1px 4px fct.color(button-shadow, profile);
+        color: fct.color(button-text, profile);
     }
 
     &__button-icon {
@@ -158,12 +153,14 @@
     &--expanded &__details-inner {
         opacity: 1;
     }
+}
 
-    @media (min-width: 1200px) {
+@media (min-width: fct.breakpoint(desktop)) {
+    .profile {
         &__layout {
             display: grid;
             grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-            gap: 2.5rem;
+            gap: fct.size(40);
             transition: grid-template-columns 400ms ease, gap 400ms ease;
             grid-auto-flow: column;
             justify-content: space-between;
@@ -175,8 +172,10 @@
             max-height: 420px;
         }
     }
+}
 
-    @media (min-width: 601px) and (max-width: 1199px) {
+@media (min-width: calc(fct.breakpoint(mobile) + 1px)) and (max-width: calc(fct.breakpoint(desktop) - 1px)) {
+    .profile {
         &__layout {
             grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
             transition:
@@ -228,8 +227,10 @@
             padding-inline: fct.size(24);
         }
     }
+}
 
-    @media (max-width: 600px) {
+@media (max-width: fct.breakpoint(mobile)) {
+    .profile {
         padding: fct.size(24);
 
         &__layout {
@@ -244,8 +245,10 @@
             font-size: fct.px-to-rem(36px);
         }
     }
+}
 
-    @media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
+    .profile {
 
         &__layout,
         &__visual,

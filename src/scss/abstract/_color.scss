@@ -22,3 +22,8 @@ $circle-loader: (
     shadow-glow: rgba(196, 170, 127, 0.12),
     dot-glow: rgba(196, 170, 127, 0.55)
 );
+
+$profile: (
+    button-shadow: #1413132e,
+    button-text: color-mix(in srgb, #866334 30%, #C4AA7F 70%)
+);
