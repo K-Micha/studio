@@ -1,12 +1,15 @@
+@use 'functions' as fct;
+@use 'mixins' as mx;
+
 .bubble {
     position: fixed;
     z-index: 50;
-    right: 12px;
-    bottom: 64px;
+    right: fct.size(12);
+    bottom: fct.size(64);
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 6px;
+    gap: fct.size(6);
 
     &__controls {
         opacity: 0;
@@ -23,31 +26,30 @@
     }
 
     &__btn {
-        border: 1.5px solid #707070;
-        background-color: #252525;
-        color: #fff;
+        border: 1.5px solid fct.color(bubble-border);
+        background-color: fct.color(bubble-background);
+        color: fct.color(white);
         cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        box-shadow: 0 4px 12px #00000030;
-        transition: background-color 125ms ease,
+        @include mx.flex(row, center, center);
+        box-shadow: 0 4px 12px fct.color(bubble-shadow);
+        transition:
+            background-color 125ms ease,
             border-color 125ms ease;
 
         &:hover {
-            background-color: #353535;
-            border-color: #999;
+            background-color: fct.color(bubble-hover-background);
+            border-color: fct.color(bubble-hover-border);
         }
 
         &--open {
-            width: 40px;
-            padding: 14px 0;
-            border-radius: 24px;
+            width: fct.size(40);
+            padding: fct.px-to-rem(14px) 0;
+            border-radius: fct.size(24);
         }
 
         &--close {
-            width: 28px;
-            height: 28px;
+            width: fct.px-to-rem(28px);
+            height: fct.px-to-rem(28px);
             border-radius: 50%;
         }
     }
@@ -58,26 +60,28 @@
 
         &--mobile {
             display: none;
-            width: 36px;
-            height: 36px;
+            width: fct.px-to-rem(36px);
+            height: fct.px-to-rem(36px);
         }
 
         &--close {
-            width: 18px;
-            height: 18px;
+            width: fct.px-to-rem(18px);
+            height: fct.px-to-rem(18px);
         }
     }
 
     &__text {
         writing-mode: vertical-rl;
         white-space: nowrap;
-        font-size: 14px;
+        font-size: fct.font-size(14);
         font-weight: 600;
     }
+}
 
-    @media (max-width: 760px) {
-        right: 16px;
-        bottom: 16px;
+@media (max-width: fct.breakpoint(tablet)) {
+    .bubble {
+        right: fct.size(16);
+        bottom: fct.size(16);
 
         &__controls,
         &__text {
@@ -86,8 +90,8 @@
 
         &__btn {
             &--open {
-                width: 56px;
-                height: 56px;
+                width: fct.px-to-rem(56px);
+                height: fct.px-to-rem(56px);
                 padding: 0;
                 border-radius: 50%;
             }
