@@ -111,24 +111,24 @@ $portrait: (
                     max-height: none;
                     padding: 0 6% 10rem;
                     justify-content: flex-start;
-                    gap: 1rem;
+                    gap: fct.size(16);
                     overflow-wrap: anywhere;
                     text-shadow: 0 1px 14px fct.color(hero-shadow);
                 }
 
                 &__label {
-                    font-size: 1.25rem;
+                    font-size: fct.font-size(20);
                 }
 
                 &__title {
                     max-width: 100%;
-                    font-size: 3rem;
+                    font-size: fct.px-to-rem(48px);
                     line-height: 1.04;
                 }
 
                 &__desc {
                     max-width: 39ch;
-                    font-size: 1.25rem;
+                    font-size: fct.font-size(20);
                     white-space: normal;
                 }
             }
@@ -145,7 +145,7 @@ $portrait: (
                 }
 
                 &__title {
-                    font-size: 2.5rem;
+                    font-size: fct.px-to-rem(40px);
                 }
             }
         }
@@ -157,11 +157,11 @@ $portrait: (
         &--portrait {
             .hero {
                 &__title {
-                    font-size: 2rem;
+                    font-size: fct.font-size(32);
                 }
 
                 &__desc {
-                    font-size: 1.125rem;
+                    font-size: fct.font-size(18);
                 }
             }
         }
