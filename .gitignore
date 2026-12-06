@@ -51,3 +51,6 @@ Thumbs.db
 /src/app/license.ts
 
 /src/app/animations/touch/touch.motion.json
+src/app/pages/service-test/service-test.html
+src/app/pages/service-test/service-test.scss
+src/app/pages/service-test/service-test.ts

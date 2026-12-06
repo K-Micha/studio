@@ -1,42 +1,38 @@
+@use '../../../../scss/abstract/functions' as fct;
 @use '../../../../scss/abstract/mixins' as mx;
 
-.header {
-    @media (max-width: 990px) {
-        & &__normal {
+@media (max-width: 990px) {
+    .header {
+        padding-inline: fct.px-to-rem(14px) !important;
+
+        .header__inner {
+            @include mx.flex(row, space-between, center);
+        }
+
+        .header__normal {
             display: none;
         }
-    }
 
-    @media (min-width: 991px) {
-        & &__burger {
-            display: none;
-        }
-    }
-
-    @media (max-width: 950px) {
-        &.header--portrait {
-            padding: clamp(0.875rem, 3vw, 1.75rem) clamp(1.25rem, 6vw, 3rem) 0;
-
+        &--portrait {
             .brand {
-                padding: 0;
-
                 &__side {
                     display: none;
-                }
-
-                &__img {
-                    position: static;
-                    display: block;
-                    width: clamp(3.25rem, 14vw, 4.5rem);
-                    transform: none;
                 }
             }
 
             .burger {
                 right: 0;
-                width: 44px;
-                height: 44px;
             }
+        }
+    }
+}
+
+@media (width > 990px) {
+    .header {
+        padding-inline: fct.size(48);
+
+        .header__burger {
+            display: none;
         }
     }
 }
