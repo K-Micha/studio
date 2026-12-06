@@ -9,12 +9,6 @@
     <main class="website-main">
         <app-hero />
 
-        @if (mode.freelancer()) {
-        <div class="website-main__social">
-            <app-icons [platforms]="['instagram', 'tiktok', 'pinterest']" />
-        </div>
-        }
-
         <div class="website-main__touch">
             <app-touch />
         </div>
@@ -47,7 +41,6 @@
 } @placeholder {
 <div class="contact-placeholder" style="min-height: 300px"></div>
 }
-
 }
 
 <app-chat-bubble />

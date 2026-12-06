@@ -4,7 +4,7 @@
     <div class="brand">
       <img class="brand__img" [src]="brand.logo()" [alt]="brand.name() + ' Logo'">
 
-      <div class="brand__side">
+      <div class="brand__side" [class.brand__side--overlay]="burger.isOpen()">
         <p class="brand__name">{{ brand.name() }}</p>
         <span class="brand__subtitle">{{ brand.subtitle() }}</span>
       </div>

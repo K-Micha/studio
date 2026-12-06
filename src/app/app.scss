@@ -6,14 +6,6 @@
 .website-main {
     position: relative;
 
-    &__social {
-        position: absolute;
-        bottom: 110px;
-        left: 5%;
-        z-index: 3;
-        cursor: pointer;
-    }
-
     &__touch {
         position: absolute;
         bottom: 44px;
@@ -25,14 +17,10 @@
 }
 
 @media (min-height: 1301px) {
-    .website-main__touch {
-        opacity: 0;
-        pointer-events: none;
-    }
-}
-
-@media (max-width: 950px) {
-    .website-main__social {
-        display: none;
+    .website-main {
+        &__touch {
+            opacity: 0;
+            pointer-events: none;
+        }
     }
 }

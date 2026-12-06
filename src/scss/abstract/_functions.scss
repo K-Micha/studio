@@ -1,6 +1,7 @@
 @use 'sass:math';
 @use 'sass:map';
 @use 'variables' as var;
+@use 'color' as clr;
 
 /**
 *Converts pixels to rem units.
@@ -16,6 +17,10 @@
 *Returns a named theme color.
 */
 @function color($name) {
+  @if map.has-key(clr.$colors, $name) {
+    @return map.get(clr.$colors, $name);
+  }
+
   @return map.get(var.$colors, $name);
 }
 

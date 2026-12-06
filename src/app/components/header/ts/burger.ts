@@ -1,4 +1,5 @@
-import { signal } from '@angular/core';
+import { inject, signal } from '@angular/core';
+import { BurgerStateService } from '../../../core/burger-state';
 
 type BurgerLine = {
   w: number;
@@ -14,7 +15,6 @@ type BurgerFrame = {
 };
 
 const FRAME_DELAY = 50;
-
 
 const FRAMES: BurgerFrame[] = [
   {
@@ -48,23 +48,27 @@ const FRAMES: BurgerFrame[] = [
 *Controls the five-frame burger animation.
 */
 export class BurgerAnimation {
+  private readonly burgerState = inject(BurgerStateService);
+
   readonly frame = signal<BurgerFrame>(FRAMES[0]);
   readonly isOpen = signal(false);
   readonly isAnimating = signal(false);
 
   private timer?: ReturnType<typeof setTimeout>;
 
-  /**
+/**
 *Toggles the burger between open and closed.
 */
   toggle(): void {
     if (this.isAnimating()) return;
-    this.isOpen.update(value => !value);
-    const frames = this.isOpen() ? FRAMES : [...FRAMES].reverse();
+    const opening = !this.isOpen();
+    opening ? this.burgerState.open() : this.burgerState.close();
+    this.isOpen.set(opening);
+    const frames = opening ? FRAMES : [...FRAMES].reverse();
     this.play(frames);
   }
 
-  /**
+/**
 *Starts the frame sequence.
 *@param {BurgerFrame[]} frames Ordered animation frames.
 */
@@ -73,7 +77,7 @@ export class BurgerAnimation {
     this.runFrame(frames, 0);
   }
 
-  /**
+/**
 *Applies a frame and schedules the next one.
 *@param {BurgerFrame[]} frames Animation frames.
 *@param {number} index Current frame index.
@@ -89,7 +93,7 @@ export class BurgerAnimation {
     }, FRAME_DELAY);
   }
 
-  /**
+/**
 *Builds the CSS transform for a burger line.
 *@param {BurgerLine} line Frame line properties.
 *@returns {string} CSS transform value.
@@ -98,7 +102,7 @@ export class BurgerAnimation {
     return `translate(-50%, -50%) translate(${line.x}px, ${line.y}px) rotate(${line.r}deg)`;
   }
 
-  /**
+/**
 *Clears pending animation work.
 */
   destroy(): void {

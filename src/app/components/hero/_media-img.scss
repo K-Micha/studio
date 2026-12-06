@@ -1,68 +1,60 @@
-$side-layout: '(min-width: 700px) and (min-aspect-ratio: 17/20)';
+@use 'sass:math';
+@use 'sass:map';
+@use 'functions' as fct;
+
+$portrait: (
+    ratio: 1.15,
+    face-x: 0.60,
+    share: 0.70,
+    max-w: 185%,
+    face-target: 68%,
+    fade: 82%
+);
 
 .hero {
+    &--portrait {
+        .hero {
+            &__portrait {
+                width: auto;
+                max-width: 100%;
+                aspect-ratio: map.get($portrait, ratio);
+            }
 
-    @media (min-width: 951px) {
-        &--portrait {
-            .hero {
-                &__portrait {
-                    width: auto;
-                    max-width: 100%;
-                    aspect-ratio: 1.15;
-                }
-
-                &__content {
-                    top: calc(86px + 5%);
-                    display: inline-flex;
-                    flex-direction: column;
-                    align-items: flex-start;
-                    justify-content: space-between;
-                    flex-wrap: nowrap;
-                    height: clamp(540px, 70dvh, 760px);
-                    min-height: 0;
-                }
+            &__content {
+                top: calc(86px + 5%);
+                display: inline-flex;
+                flex-direction: column;
+                align-items: flex-start;
+                justify-content: space-between;
+                flex-wrap: nowrap;
+                height: 70dvh;
+                min-height: 540px;
+                max-height: 760px;
             }
         }
     }
+}
 
-    @media (max-width: 950px) {
-        &.hero--portrait {
-            --portrait-ratio: 1.15;
-            --portrait-share: 0.80;
-            --face-x: 0.60;
-            --face-target: 70cqw;
-            --portrait-max-w: 210cqw;
-            --hero-bg: #100d08;
-            --hero-scrim: 16, 13, 8;
-            --portrait-fade: 78%;
+@media (max-width: fct.breakpoint(laptop)) {
+    .hero {
+        &__content {
 
-            @media (min-width: 700px) {
-                --face-target: 75cqw;
+            app-icons,
+            .hero__socials {
+                display: none !important;
             }
+        }
+    }
+}
 
-            @media #{$side-layout} {
-                --portrait-share: 1;
-                --portrait-fade: 100%;
-            }
-
-            @media (max-width: 750px) {
-                --portrait-share: 0.70;
-                --portrait-max-w: 185cqw;
-                --face-target: 68cqw;
-                --portrait-fade: 82%;
-            }
-
-            --portrait-w: min(calc(100cqh * var(--portrait-share) * var(--portrait-ratio)),
-                var(--portrait-max-w));
-
-            --portrait-h: calc(var(--portrait-w) / var(--portrait-ratio));
-
-            container-type: size;
+@media (max-width: fct.breakpoint(tablet)) {
+    .hero {
+        &--portrait {
             height: 100dvh;
             min-height: 36rem;
             max-height: 1300px;
             overflow: hidden;
-            background-color: var(--hero-bg);
+            background-color: fct.color(hero-bg);
 
             &::after {
                 content: '';
@@ -70,35 +62,25 @@ $side-layout: '(min-width: 700px) and (min-aspect-ratio: 17/20)';
                 inset: 0;
                 z-index: 0;
                 pointer-events: none;
-
                 background: linear-gradient(to top,
-                        rgba(var(--hero-scrim), 1) 0%,
-                        rgba(var(--hero-scrim), 0.85) 18%,
-                        rgba(var(--hero-scrim), 0.20) 32%,
-                        rgba(var(--hero-scrim), 0) 48%);
-
-                @media #{$side-layout} {
-                    background: none;
-                }
-
-                @media (max-width: 750px) {
-                    background: linear-gradient(to top,
-                            rgba(var(--hero-scrim), 1) 0%,
-                            rgba(var(--hero-scrim), 0.70) 20%,
-                            rgba(var(--hero-scrim), 0) 40%);
-                }
+                        rgba(fct.color(hero-scrim), 1) 0%,
+                        rgba(fct.color(hero-scrim), 0.70) 20%,
+                        rgba(fct.color(hero-scrim), 0) 40%);
             }
 
             .hero {
                 &__portrait {
                     position: absolute;
-                    top: 0;
+                    top: -1rem;
                     right: auto;
-
-                    left: calc(var(--face-target) - var(--face-x) * var(--portrait-w));
+                    left: calc(map.get($portrait, face-target) - min(max(36rem, min(100dvh, 1300px)) * map.get($portrait, share) * map.get($portrait, ratio) * map.get($portrait, face-x),
+                                map.get($portrait, max-w) * map.get($portrait, face-x)));
 
                     width: auto;
-                    height: var(--portrait-h);
+                    height: min(max(36rem, min(100dvh, 1300px)) * map.get($portrait, share),
+                            math.div(map.get($portrait, max-w),
+                                map.get($portrait, ratio) * 100%) * 100dvw);
+
                     max-width: none;
                     max-height: none;
                     aspect-ratio: auto;
@@ -107,34 +89,14 @@ $side-layout: '(min-width: 700px) and (min-aspect-ratio: 17/20)';
                     background-color: transparent;
 
                     -webkit-mask-image: linear-gradient(to bottom,
-                            #000 0%,
-                            #000 var(--portrait-fade),
+                            fct.color(hero-mask) 0%,
+                            fct.color(hero-mask) map.get($portrait, fade),
                             transparent 100%);
 
                     mask-image: linear-gradient(to bottom,
-                            #000 0%,
-                            #000 var(--portrait-fade),
+                            fct.color(hero-mask) 0%,
+                            fct.color(hero-mask) map.get($portrait, fade),
                             transparent 100%);
-
-                    @media #{$side-layout} {
-                        height: 100%;
-                        -webkit-mask-image: none;
-                        mask-image: none;
-                    }
-
-                    @media (max-width: 750px) {
-                        height: var(--portrait-h);
-
-                        -webkit-mask-image: linear-gradient(to bottom,
-                                #000 0%,
-                                #000 var(--portrait-fade),
-                                transparent 100%);
-
-                        mask-image: linear-gradient(to bottom,
-                                #000 0%,
-                                #000 var(--portrait-fade),
-                                transparent 100%);
-                    }
                 }
 
                 &__content {
@@ -145,27 +107,13 @@ $side-layout: '(min-width: 700px) and (min-aspect-ratio: 17/20)';
                     left: 0;
                     width: 100%;
                     height: auto;
-                    padding: 0 6cqw 7rem;
+                    min-height: 0;
+                    max-height: none;
+                    padding: 0 6% 10rem;
                     justify-content: flex-start;
                     gap: 1rem;
                     overflow-wrap: anywhere;
-                    text-shadow: 0 1px 14px rgba(0, 0, 0, 0.45);
-
-                    @media #{$side-layout} {
-                        top: calc(86px + 10dvh);
-                        bottom: auto;
-                        width: 46cqw;
-                        padding: 0 1rem 0 6cqw;
-                        gap: 1.5rem;
-                    }
-
-                    @media (max-width: 750px) {
-                        top: auto;
-                        bottom: 0;
-                        width: 100%;
-                        padding: 0 6cqw 7rem;
-                        gap: 1rem;
-                    }
+                    text-shadow: 0 1px 14px fct.color(hero-shadow);
                 }
 
                 &__label {
@@ -174,47 +122,46 @@ $side-layout: '(min-width: 700px) and (min-aspect-ratio: 17/20)';
 
                 &__title {
                     max-width: 100%;
-                    font-size: 4rem;
+                    font-size: 3rem;
                     line-height: 1.04;
-
-                    @media #{$side-layout} {
-                        font-size: 3.5rem;
-                        line-height: 1.02;
-                    }
-
-                    @media (max-width: 750px) {
-                        font-size: 3rem;
-                    }
-
-                    @media (max-width: 550px) {
-                        font-size: 2.5rem;
-                    }
-
-                    @media (max-width: 400px) {
-                        font-size: 2rem;
-                    }
                 }
 
                 &__desc {
                     max-width: 39ch;
-                    font-size: 1.5rem;
+                    font-size: 1.25rem;
                     white-space: normal;
+                }
+            }
+        }
+    }
+}
 
-                    @media #{$side-layout} {
-                        max-width: 32ch;
-                    }
-
-                    @media (max-width: 750px) {
-                        font-size: 1.25rem;
-                    }
-
-                    @media (max-width: 400px) {
-                        font-size: 1.125rem;
-                    }
+@media (max-width: fct.breakpoint(mobile)) {
+    .hero {
+        &--portrait {
+            .hero {
+                &__portrait {
+                    top: 0;
                 }
 
-                &__socials:empty {
-                    display: none;
+                &__title {
+                    font-size: 2.5rem;
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: fct.breakpoint(mobile-small)) {
+    .hero {
+        &--portrait {
+            .hero {
+                &__title {
+                    font-size: 2rem;
+                }
+
+                &__desc {
+                    font-size: 1.125rem;
                 }
             }
         }

@@ -1,38 +1,72 @@
-@use '../../../../scss/abstract/functions' as fct;
-@use '../../../../scss/abstract/mixins' as mx;
+@use 'functions' as fct;
+@use 'mixins' as mx;
 
-@media (max-width: 990px) {
+:host {
     .header {
-        padding-inline: fct.px-to-rem(14px) !important;
-
-        .header__inner {
-            @include mx.flex(row, space-between, center);
-        }
-
-        .header__normal {
+        &__burger {
             display: none;
         }
+    }
 
-        &--portrait {
-            .brand {
-                &__side {
-                    display: none;
-                }
+    .brand {
+        &__side--overlay {
+            visibility: hidden;
+        }
+    }
+}
+
+@media (max-width: fct.breakpoint(laptop)) {
+    :host {
+        .header {
+            &__inner {
+                @include mx.flex(row, space-between, center);
             }
 
-            .burger {
-                right: 0;
+            &__normal {
+                display: none;
+            }
+
+            &__burger {
+                display: flex;
+            }
+
+            &--portrait {
+                .burger {
+                    right: 0;
+                }
             }
         }
     }
 }
 
-@media (width > 990px) {
-    .header {
-        padding-inline: fct.size(48);
+@media (max-width: fct.breakpoint(tablet)) {
+    :host {
+        .header {
+            padding-inline: fct.size(32);
+        }
+    }
+}
 
-        .header__burger {
-            display: none;
+@media (max-width: fct.breakpoint(mobile)) {
+    :host {
+        .header {
+            padding-inline: fct.size(24);
+        }
+    }
+}
+
+@media (max-width: fct.breakpoint(mobile-small)) {
+    :host {
+        .header {
+            padding-inline: fct.px-to-rem(14px);
+
+            &--portrait {
+                .brand {
+                    &__side {
+                        display: none;
+                    }
+                }
+            }
         }
     }
 }

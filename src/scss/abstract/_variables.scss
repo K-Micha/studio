@@ -45,6 +45,11 @@ $fonts: (
 );
 
 $breakpoints: (
+  desktop: 1200px,
+  laptop: 992px,
+  tablet: 768px,
+  mobile: 600px,
+  mobile-small: 400px
 );
 
 $layout: (
