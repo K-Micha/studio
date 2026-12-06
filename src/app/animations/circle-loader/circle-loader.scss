@@ -1,5 +1,14 @@
 @use 'sass:map';
-@use '../../../scss/abstract/variables' as *;
+@use 'functions' as fct;
+@use 'variables' as var;
+
+$loader-colors: (
+    background: #FFFFFF,
+    text: #47382D,
+    shadow-outline: rgba(196, 170, 127, 0.18),
+    shadow-glow: rgba(196, 170, 127, 0.12),
+    dot-glow: rgba(196, 170, 127, 0.55)
+);
 
 @property --ring-darkness {
     syntax: '<percentage>';
@@ -15,42 +24,45 @@
     align-items: center;
     justify-content: center;
     justify-self: end;
-    width: 38px;
-    height: 38px;
+    width: fct.px-to-rem(38px);
+    height: fct.px-to-rem(38px);
     box-sizing: border-box;
-    border: 2px solid transparent;
+    border: fct.px-to-rem(2px) solid transparent;
     border-radius: 50%;
     background:
-        linear-gradient(#fff, #fff) padding-box,
+        linear-gradient(
+            map.get($loader-colors, background),
+            map.get($loader-colors, background)
+        ) padding-box,
         linear-gradient(135deg,
-            map.get($hover-line, gold-dark) 0%,
-            map.get($hover-line, gold-deep) 12%,
-            map.get($hover-line, gold) 25%,
+            map.get(var.$hover-line, gold-dark) 0%,
+            map.get(var.$hover-line, gold-deep) 12%,
+            map.get(var.$hover-line, gold) 25%,
             color-mix(in srgb,
-                map.get($hover-line, champagne),
-                map.get($hover-line, gold) var(--ring-darkness)) 37%,
+                map.get(var.$hover-line, champagne),
+                map.get(var.$hover-line, gold) var(--ring-darkness)) 37%,
             color-mix(in srgb,
-                map.get($hover-line, ivory),
-                map.get($hover-line, champagne) var(--ring-darkness)) 45%,
+                map.get(var.$hover-line, ivory),
+                map.get(var.$hover-line, champagne) var(--ring-darkness)) 45%,
             color-mix(in srgb,
-                map.get($hover-line, white),
-                map.get($hover-line, champagne) var(--ring-darkness)) 50%,
+                map.get(var.$hover-line, white),
+                map.get(var.$hover-line, champagne) var(--ring-darkness)) 50%,
             color-mix(in srgb,
-                map.get($hover-line, ivory),
-                map.get($hover-line, champagne) var(--ring-darkness)) 55%,
+                map.get(var.$hover-line, ivory),
+                map.get(var.$hover-line, champagne) var(--ring-darkness)) 55%,
             color-mix(in srgb,
-                map.get($hover-line, champagne),
-                map.get($hover-line, gold) var(--ring-darkness)) 63%,
-            map.get($hover-line, gold) 75%,
-            map.get($hover-line, gold-deep) 88%,
-            map.get($hover-line, gold-dark) 100%) border-box;
+                map.get(var.$hover-line, champagne),
+                map.get(var.$hover-line, gold) var(--ring-darkness)) 63%,
+            map.get(var.$hover-line, gold) 75%,
+            map.get(var.$hover-line, gold-deep) 88%,
+            map.get(var.$hover-line, gold-dark) 100%) border-box;
     background-repeat: no-repeat;
     animation: arrow-ring-glint 6s ease-in-out infinite;
     box-shadow:
-        0 0 0 0.5px rgba(196, 170, 127, 0.18),
-        0 0 8px rgba(196, 170, 127, 0.12);
-    color: #47382d;
-    font-size: 23px;
+        0 0 0 fct.px-to-rem(0.5px) map.get($loader-colors, shadow-outline),
+        0 0 fct.size(8) map.get($loader-colors, shadow-glow);
+    color: map.get($loader-colors, text);
+    font-size: fct.px-to-rem(23px);
     line-height: 1;
     pointer-events: none;
     transition: box-shadow 220ms ease;
@@ -70,7 +82,7 @@
 
     &__ring {
         position: absolute;
-        inset: -2px;
+        inset: fct.px-to-rem(-2px);
         opacity: 0;
         transform: scale(0.7);
         transition: opacity 280ms ease, transform 280ms ease;
@@ -79,22 +91,22 @@
 
     &__dot {
         position: absolute;
-        inset: 3px;
+        inset: fct.px-to-rem(3px);
         transform: rotate(calc(var(--i) * 18deg));
 
         &::before {
             content: '';
             position: absolute;
             top: 0;
-            left: calc(50% - 2px);
-            width: 4px;
-            height: 4px;
+            left: calc(50% - fct.px-to-rem(2px));
+            width: fct.size(4);
+            height: fct.size(4);
             border-radius: 50%;
-            background: map.get($hover-line, champagne);
+            background: map.get(var.$hover-line, champagne);
             box-shadow:
-                0 0 4px map.get($hover-line, ivory),
-                0 0 9px map.get($hover-line, gold),
-                0 0 15px rgba(196, 170, 127, 0.55);
+                0 0 fct.size(4) map.get(var.$hover-line, ivory),
+                0 0 fct.px-to-rem(9px) map.get(var.$hover-line, gold),
+                0 0 fct.px-to-rem(15px) map.get($loader-colors, dot-glow);
             opacity: 0;
             transform: scale(0);
         }
@@ -107,19 +119,21 @@
     box-shadow: none;
     animation: none;
 
-    .circle-loader__icon {
-        opacity: 0;
-        transform: scale(0.65);
-    }
+    .circle-loader {
+        &__icon {
+            opacity: 0;
+            transform: scale(0.65);
+        }
 
-    .circle-loader__ring {
-        opacity: 1;
-        transform: scale(1);
-    }
+        &__ring {
+            opacity: 1;
+            transform: scale(1);
+        }
 
-    .circle-loader__dot::before {
-        animation: circle-loader-pulse 2s linear infinite;
-        animation-delay: calc(var(--i) * -0.1s);
+        &__dot::before {
+            animation: circle-loader-pulse 2s linear infinite;
+            animation-delay: calc(var(--i) * -0.1s);
+        }
     }
 }
 
@@ -165,9 +179,13 @@
         transition: none;
     }
 
-    :host(.is-loading) .circle-loader__dot::before {
-        animation: none;
-        opacity: 0.7;
-        transform: scale(0.8);
+    :host(.is-loading) {
+        .circle-loader {
+            &__dot::before {
+                animation: none;
+                opacity: 0.7;
+                transform: scale(0.8);
+            }
+        }
     }
 }
