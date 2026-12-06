@@ -2,14 +2,6 @@
 @use 'functions' as fct;
 @use 'variables' as var;
 
-$loader-colors: (
-    background: #FFFFFF,
-    text: #47382D,
-    shadow-outline: rgba(196, 170, 127, 0.18),
-    shadow-glow: rgba(196, 170, 127, 0.12),
-    dot-glow: rgba(196, 170, 127, 0.55)
-);
-
 @property --ring-darkness {
     syntax: '<percentage>';
     inherits: false;
@@ -30,10 +22,8 @@ $loader-colors: (
     border: fct.px-to-rem(2px) solid transparent;
     border-radius: 50%;
     background:
-        linear-gradient(
-            map.get($loader-colors, background),
-            map.get($loader-colors, background)
-        ) padding-box,
+        linear-gradient(fct.color(background, circle-loader),
+            fct.color(background, circle-loader)) padding-box,
         linear-gradient(135deg,
             map.get(var.$hover-line, gold-dark) 0%,
             map.get(var.$hover-line, gold-deep) 12%,
@@ -59,9 +49,9 @@ $loader-colors: (
     background-repeat: no-repeat;
     animation: arrow-ring-glint 6s ease-in-out infinite;
     box-shadow:
-        0 0 0 fct.px-to-rem(0.5px) map.get($loader-colors, shadow-outline),
-        0 0 fct.size(8) map.get($loader-colors, shadow-glow);
-    color: map.get($loader-colors, text);
+        0 0 0 fct.px-to-rem(0.5px) fct.color(shadow-outline, circle-loader),
+        0 0 fct.size(8) fct.color(shadow-glow, circle-loader);
+    color: fct.color(text, circle-loader);
     font-size: fct.px-to-rem(23px);
     line-height: 1;
     pointer-events: none;
@@ -106,7 +96,7 @@ $loader-colors: (
             box-shadow:
                 0 0 fct.size(4) map.get(var.$hover-line, ivory),
                 0 0 fct.px-to-rem(9px) map.get(var.$hover-line, gold),
-                0 0 fct.px-to-rem(15px) map.get($loader-colors, dot-glow);
+                0 0 fct.px-to-rem(15px) fct.color(dot-glow, circle-loader);
             opacity: 0;
             transform: scale(0);
         }

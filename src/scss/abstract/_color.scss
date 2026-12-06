@@ -4,3 +4,21 @@ $colors: (
     hero-mask: #000,
     hero-shadow: rgba(0, 0, 0, 0.45)
 );
+
+$touch: (
+    trail-light: #9a9a9a,
+    trail-dark: #a9a9a9,
+    ink-light: #dddddd,
+    ink-dark: #3b3b3b,
+    highlight: rgba(255, 255, 255, 0.45),
+    shadow: rgba(0, 0, 0, 0.65),
+    depth: rgba(0, 0, 0, 0.4)
+);
+
+$circle-loader: (
+    background: #FFFFFF,
+    text: #47382D,
+    shadow-outline: rgba(196, 170, 127, 0.18),
+    shadow-glow: rgba(196, 170, 127, 0.12),
+    dot-glow: rgba(196, 170, 127, 0.55)
+);

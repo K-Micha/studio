@@ -1,31 +1,8 @@
-@use '../../../scss/abstract/functions' as fct;
-@use '../../../scss/abstract/mixins' as mx;
+@use 'functions' as fct;
+@use 'mixins' as mx;
 
 :host {
-    --touch-trail: #9a9a9a;
-    --touch-ink: #dddddd;
-    --touch-highlight: rgba(255, 255, 255, 0.45);
-    --touch-shadow: rgba(0, 0, 0, 0.65);
-    --touch-depth: rgba(0, 0, 0, 0.4);
-
     display: block;
-}
-
-@media (prefers-color-scheme: dark) {
-    :host {
-        --touch-trail: #a9a9a9;
-        --touch-ink: #3b3b3b;
-    }
-}
-
-:host-context([data-theme='light']) {
-    --touch-trail: #9a9a9a;
-    --touch-ink: #dddddd;
-}
-
-:host-context([data-theme='dark']) {
-    --touch-trail: #a9a9a9;
-    --touch-ink: #3b3b3b;
 }
 
 .touch {
@@ -73,17 +50,21 @@
     }
 
     &__gold {
-        stroke: var(--touch-trail);
+        stroke: fct.color(trail-light, touch);
 
         filter:
-            drop-shadow(-1px -1px 0 var(--touch-highlight)) drop-shadow(1px 2px 1px var(--touch-shadow)) drop-shadow(0 3px 4px var(--touch-depth));
+            drop-shadow(-1px -1px 0 fct.color(highlight, touch))
+            drop-shadow(1px 2px 1px fct.color(shadow, touch))
+            drop-shadow(0 3px 4px fct.color(depth, touch));
     }
 
     &__ink {
-        stroke: var(--touch-ink);
+        stroke: fct.color(ink-light, touch);
 
         filter:
-            drop-shadow(-1px -1px 0 var(--touch-highlight)) drop-shadow(1px 2px 1px var(--touch-shadow)) drop-shadow(0 2px 3px var(--touch-depth));
+            drop-shadow(-1px -1px 0 fct.color(highlight, touch))
+            drop-shadow(1px 2px 1px fct.color(shadow, touch))
+            drop-shadow(0 2px 3px fct.color(depth, touch));
     }
 
     &__writing {
@@ -94,7 +75,7 @@
         flex-shrink: 0;
         white-space: nowrap;
         text-align: center;
-        color: var(--touch-ink);
+        color: fct.color(ink-light, touch);
 
         font-family:
             'Segoe Script',
@@ -109,9 +90,9 @@
         letter-spacing: 0.1px;
 
         text-shadow:
-            -0.3px -0.3px 0 var(--touch-highlight),
-            0.5px 0.5px 0 var(--touch-shadow),
-            1px 2px 2px var(--touch-depth);
+            -0.3px -0.3px 0 fct.color(highlight, touch),
+            0.5px 0.5px 0 fct.color(shadow, touch),
+            1px 2px 2px fct.color(depth, touch);
 
         transform: scale(var(--touch-text-scale));
         transform-origin: center top;
@@ -131,15 +112,65 @@
             clip-path: inset(0 0 0 calc(100% - var(--touch-reveal)));
         }
     }
-
-    @media (prefers-reduced-motion: reduce) {
-        transition: none;
-    }
 }
 
 @media (min-width: 951px) and (max-width: 1440px) {
     .touch {
         transform: scale(1.4);
         transform-origin: center bottom;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    .touch {
+        &__gold {
+            stroke: fct.color(trail-dark, touch);
+        }
+
+        &__ink {
+            stroke: fct.color(ink-dark, touch);
+        }
+
+        &__writing {
+            color: fct.color(ink-dark, touch);
+        }
+    }
+}
+
+:host-context([data-theme='light']) {
+    .touch {
+        &__gold {
+            stroke: fct.color(trail-light, touch);
+        }
+
+        &__ink {
+            stroke: fct.color(ink-light, touch);
+        }
+
+        &__writing {
+            color: fct.color(ink-light, touch);
+        }
+    }
+}
+
+:host-context([data-theme='dark']) {
+    .touch {
+        &__gold {
+            stroke: fct.color(trail-dark, touch);
+        }
+
+        &__ink {
+            stroke: fct.color(ink-dark, touch);
+        }
+
+        &__writing {
+            color: fct.color(ink-dark, touch);
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .touch {
+        transition: none;
     }
 }
