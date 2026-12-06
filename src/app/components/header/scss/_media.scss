@@ -7,11 +7,40 @@
     }
 
     .header__normal {
-        display: none;
+        @include mx.flex(row, flex-end, center);
+        flex-shrink: 0;
+        margin-left: auto;
+        gap: 0;
+
+        .nav,
+        app-location-switcher {
+            display: none;
+        }
+
+        .lang {
+            display: block;
+            margin-right: fct.px-to-rem(46px);
+        }
     }
 
     .header__burger {
         display: flex;
+        flex-shrink: 0;
+    }
+
+    .header__inner:has(.burger[aria-expanded='false']) {
+        .lang {
+            display: none;
+        }
+    }
+
+    .brand:has(.brand__side--overlay) {
+        flex: 0 0 fct.size(64);
+        min-width: 0;
+
+        .brand__side {
+            white-space: nowrap;
+        }
     }
 }
 
@@ -49,6 +78,12 @@
             &--portrait {
                 .burger {
                     right: 0;
+                }
+
+                .header__normal {
+                    .lang {
+                        margin-right: fct.size(16);
+                    }
                 }
             }
         }
