@@ -1,13 +1,14 @@
-import { Component, inject, signal, HostListener, computed, effect } from '@angular/core';
+import { Component, inject, signal, HostListener, effect } from '@angular/core';
 import { WebsiteModeService } from '../../core/website-mode.service';
 import { WebsiteContentService } from '../../core/website-content.service';
 import { BurgerStateService } from '../../core/burger-state';
+import { LocationSwitcher } from '../../shared/location-switcher/location-switcher';
 import { BurgerAnimation } from './ts/burger';
 import { HoverAnimation } from './ts/hover-anim';
 
 @Component({
   selector: 'app-header',
-  imports: [],
+  imports: [LocationSwitcher],
   templateUrl: './header.html',
   styleUrl: './scss/header.scss',
 })
@@ -18,10 +19,6 @@ export class Header {
   readonly brand = inject(WebsiteContentService);
 
   private readonly burgerState = inject(BurgerStateService);
-
-  readonly location = signal('Köstendorf');
-  readonly locations = computed(() => ['Köstendorf', 'Salzburg', 'Wien'].slice(0, this.mode.locationCount()));
-  readonly isLocationOpen = signal(false);
 
   readonly language = signal('DE');
   readonly languages = signal(['DE', 'EN']);
@@ -51,17 +48,7 @@ export class Header {
   }
 
 /**
-*Selects an available studio location.
-*@param {string} name Location name.
-*/
-  selectLocation(name: string): void {
-    if (!this.locations().includes(name)) return;
-    this.location.set(name);
-    this.isLocationOpen.set(false);
-  }
-
-/**
-*Closes switchers when clicking outside their areas.
+*Closes the language switcher when clicking outside its area.
 */
   @HostListener('document:pointerdown', ['$event'])
   onOutsideClick(event: PointerEvent): void {
@@ -70,10 +57,6 @@ export class Header {
 
     if (!target.closest('.lang.switcher')) {
       this.isLanguageOpen.set(false);
-    }
-
-    if (!target.closest('.location.switcher')) {
-      this.isLocationOpen.set(false);
     }
   }
 }

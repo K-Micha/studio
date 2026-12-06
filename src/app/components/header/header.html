@@ -81,30 +81,7 @@
       </div>
 
       @if (mode.multipleLocations()) {
-      <div class="location switcher" [class.switcher--open]="isLocationOpen()">
-        <div class="switcher__panel">
-
-          <button class="location__btn switcher__btn" type="button" [attr.aria-expanded]="isLocationOpen()"
-            (click)="isLocationOpen.set(!isLocationOpen())">
-            {{ location() }}
-          </button>
-
-          <div class="location__menu switcher__menu" [attr.inert]="isLocationOpen() ? null : ''"
-            [attr.aria-hidden]="!isLocationOpen()">
-
-            <div class="switcher__options">
-              @for (name of locations(); track name) {
-              @if (name !== location()) {
-              <button class="location__option switcher__option" type="button" (click)="selectLocation(name)">
-                {{ name }}
-              </button>
-              }
-              }
-            </div>
-
-          </div>
-        </div>
-      </div>
+      <app-location-switcher />
       }
 
     </div>
