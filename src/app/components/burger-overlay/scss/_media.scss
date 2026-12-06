@@ -1,0 +1,320 @@
+@use '../../../../scss/abstract/functions' as fct;
+
+.overlay {
+    @media (min-width: 990px) {
+        display: none;
+    }
+
+    @media (max-width: 850px) {
+        &--freelancer {
+            .overlay__link {
+                font-size: 3rem;
+            }
+
+            .overlay__nav {
+                gap: fct.size(20);
+            }
+        }
+
+        &--studio {
+            .overlay__link {
+                font-size: 2.75rem;
+            }
+
+            .overlay__nav {
+                gap: fct.size(16);
+            }
+        }
+
+        &--multi-location {
+            .overlay__link {
+                font-size: 2.5rem;
+            }
+
+            .overlay__nav {
+                gap: fct.size(12);
+            }
+        }
+
+        & &__info-text {
+            h3 {
+                font-size: 1.625rem;
+            }
+
+            p,
+            span {
+                font-size: 1rem;
+            }
+        }
+
+        & &__info-icon {
+            width: 1.625rem;
+            height: 1.625rem;
+        }
+    }
+
+    @media (max-width: 750px) {
+        &--freelancer {
+            .overlay__link {
+                font-size: 2.75rem;
+            }
+        }
+
+        &--studio {
+            .overlay__link {
+                font-size: 2.5rem;
+            }
+        }
+
+        &--multi-location {
+            .overlay__link {
+                font-size: 2.25rem;
+            }
+        }
+
+        & &__info-text {
+            h3 {
+                font-size: 1.5rem;
+            }
+        }
+
+        & &__info-icon {
+            width: fct.size(24);
+            height: fct.size(24);
+        }
+
+        & &__info-item {
+            padding-inline: fct.size(8);
+        }
+    }
+
+    @media (max-width: 650px) {
+        & &__info {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        & &__info-item {
+            justify-content: flex-start;
+            padding: fct.size(12) 0;
+
+            &:first-child {
+                order: 2;
+                border-right: none;
+                border-top: 1px solid #998363;
+            }
+
+            &:last-child {
+                order: 1;
+            }
+        }
+
+        & &__footer {
+            padding-block: fct.size(32) fct.size(24);
+        }
+
+        & &__socials {
+            margin-top: fct.size(20);
+        }
+
+        &--freelancer {
+            .overlay__link {
+                font-size: 2.5rem;
+            }
+
+            .overlay__nav {
+                gap: fct.size(16);
+            }
+        }
+
+        &--studio {
+            .overlay__link {
+                font-size: 2.25rem;
+            }
+
+            .overlay__nav {
+                gap: fct.size(12);
+            }
+        }
+
+        &--multi-location {
+            .overlay__link {
+                font-size: 2.125rem;
+            }
+
+            .overlay__nav {
+                gap: fct.size(8);
+            }
+        }
+    }
+
+    @media (max-width: 550px) {
+
+        & &__main,
+        & &__footer {
+            padding-inline: 0.875rem;
+        }
+
+        &--freelancer,
+        &--studio {
+            padding-top: 5rem;
+        }
+
+        &--multi-location {
+            padding-top: 9rem;
+        }
+    }
+
+    @media (max-width: 450px) {
+        &--freelancer {
+            .overlay__link {
+                font-size: 2.25rem;
+            }
+        }
+
+        &--studio {
+            .overlay__link {
+                font-size: 2rem;
+            }
+        }
+
+        &--multi-location {
+            .overlay__link {
+                font-size: 1.875rem;
+            }
+        }
+
+        & &__info-text {
+            h3 {
+                font-size: 1.375rem;
+            }
+        }
+
+        & &__info-icon {
+            width: 1.375rem;
+            height: 1.375rem;
+        }
+
+        & &__icon-slot {
+            width: fct.size(32);
+            height: fct.size(32);
+
+            app-icons {
+                width: 100%;
+                height: 100%;
+            }
+        }
+    }
+
+    @media (max-width: 380px) {
+        &--freelancer {
+            .overlay__link {
+                font-size: 2rem;
+            }
+
+            .overlay__nav {
+                gap: fct.size(12);
+            }
+        }
+
+        &--studio {
+            .overlay__link {
+                font-size: 1.875rem;
+            }
+
+            .overlay__nav {
+                gap: fct.size(8);
+            }
+        }
+
+        &--multi-location {
+            .overlay__link {
+                font-size: 1.75rem;
+            }
+
+            .overlay__nav {
+                gap: fct.size(4);
+            }
+        }
+
+        & &__socials {
+            gap: fct.size(20);
+        }
+    }
+
+    @media (max-height: 850px) {
+
+        &--freelancer,
+        &--studio,
+        &--multi-location {
+            .overlay__nav {
+                gap: fct.size(8);
+                padding-block: fct.size(16);
+            }
+        }
+
+        & &__footer {
+            padding-block: 1.75rem fct.size(20);
+        }
+
+        & &__info-item {
+            padding-block: fct.size(8);
+        }
+
+        & &__socials {
+            margin-top: fct.size(16);
+        }
+    }
+
+    @media (max-height: 700px) {
+        &--freelancer {
+            .overlay__link {
+                font-size: 1.875rem;
+            }
+        }
+
+        &--studio,
+        &--multi-location {
+            .overlay__link {
+                font-size: 1.75rem;
+            }
+        }
+
+        &--freelancer,
+        &--studio,
+        &--multi-location {
+            .overlay__nav {
+                gap: fct.size(4);
+                padding-block: fct.size(8);
+            }
+        }
+
+        & &__footer {
+            padding-bottom: fct.size(16);
+        }
+
+        & &__socials {
+            margin-top: fct.size(12);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        & &__main,
+        & &__footer {
+            animation: none;
+        }
+
+        & &__link::after {
+            transition: none;
+        }
+    }
+}
+
+@media (max-width: 450px) {
+
+    :host ::ng-deep .overlay__icon-slot app-icons img,
+    :host ::ng-deep .overlay__icon-slot app-icons svg {
+        width: fct.size(32);
+        height: fct.size(32);
+    }
+}

@@ -1,0 +1,190 @@
+@use '../../../../scss/abstract/functions' as fct;
+@use '../../../../scss/abstract/mixins' as mx;
+@use 'freelancer';
+@use 'studio';
+@use 'multi-location';
+@use 'animations';
+@use 'media';
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    @include mx.flex(column, flex-start, stretch);
+    width: 100%;
+    height: 100dvh;
+    background-color: #0c0c0c;
+    color: #f3ede3;
+    overflow: hidden;
+    overscroll-behavior: contain;
+    box-sizing: border-box;
+    animation: burger-overlay-in 600ms ease both;
+
+    &__main {
+        @include mx.flex(column, center, stretch);
+        flex: 1;
+        min-height: 0;
+        padding-inline: fct.size(24);
+        animation: burger-nav-in 600ms ease both;
+    }
+
+    &__nav {
+        @include mx.flex(column, center, center);
+        flex: 1;
+    }
+
+    &__link {
+        position: relative;
+        @include mx.flex(row, center, center);
+        min-height: 2.75rem;
+        max-width: 100%;
+        padding: fct.size(4) 0;
+        border: none;
+        background-color: transparent;
+        color: inherit;
+        font-family: inherit;
+        font-weight: 400;
+        line-height: 1.2;
+        letter-spacing: 0.06em;
+        text-align: center;
+        cursor: pointer;
+        transition: color 250ms ease;
+
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            @include mx.hover-light;
+            clip-path: ellipse(50% 50% at 50% 50%);
+            transform: scaleX(0);
+            transform-origin: left center;
+            transition: transform 250ms ease;
+            pointer-events: none;
+        }
+
+        &:disabled {
+            cursor: default;
+        }
+
+        &--booking {
+            color: #c4aa7f;
+        }
+
+        &--loading {
+            color: #c4aa7f;
+
+            &::after {
+                transition: none;
+                animation: burger-link-loading 1500ms linear forwards;
+            }
+        }
+    }
+
+    &__footer {
+        position: relative;
+        flex-shrink: 0;
+        padding: fct.size(40) fct.size(24) fct.size(24);
+        background-color: #191919;
+        clip-path: polygon(0 0, 100% 1.25rem, 100% 100%, 0 100%);
+        animation: burger-footer-in 600ms ease both;
+    }
+
+    &__info {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        max-width: 47.5rem;
+        margin-inline: auto;
+    }
+
+    &__info-item {
+        @include mx.flex(row, center, flex-start);
+        gap: fct.size(12);
+        min-width: 0;
+        padding: fct.size(12);
+
+        &:first-child {
+            border-right: 1px solid #998363;
+        }
+    }
+
+    &__info-icon {
+        display: block;
+        flex-shrink: 0;
+        width: 1.75rem;
+        height: 1.75rem;
+        margin-top: 0.125rem;
+    }
+
+    &__info-text {
+        min-width: 0;
+
+        h3 {
+            margin: 0 0 fct.size(8);
+            font-size: 1.75rem;
+            font-weight: 500;
+            line-height: 1.2;
+        }
+
+        p {
+            margin: 0;
+            font-size: 1.125rem;
+            line-height: 1.4;
+            overflow-wrap: anywhere;
+        }
+
+        span {
+            display: block;
+            margin-top: fct.size(4);
+            font-size: 1.125rem;
+            line-height: 1.4;
+            color: #b9b5b0;
+            overflow-wrap: anywhere;
+        }
+    }
+
+    &__socials {
+        @include mx.flex(row, center, center);
+        flex-wrap: wrap;
+        gap: fct.size(24);
+        margin-top: fct.size(24);
+    }
+
+    &__icon-slot {
+        @include mx.flex(row, center, center);
+        flex-shrink: 0;
+
+        app-icons {
+            @include mx.flex(row, center, center);
+        }
+    }
+
+    &--leaving {
+        animation: burger-overlay-out 350ms ease both;
+
+        .overlay__main {
+            animation: burger-nav-out 350ms ease both;
+        }
+
+        .overlay__footer {
+            animation: burger-footer-out 350ms ease both;
+        }
+    }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .overlay {
+        &__link {
+            &:hover:not(:disabled) {
+                color: #c4aa7f;
+
+                &::after {
+                    transform: scaleX(1);
+                }
+            }
+        }
+    }
+}

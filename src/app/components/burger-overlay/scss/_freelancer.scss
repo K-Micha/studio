@@ -1,0 +1,16 @@
+@use '../../../../scss/abstract/functions' as fct;
+
+.overlay {
+    &--freelancer {
+        padding-top: 6rem;
+
+        .overlay__nav {
+            gap: fct.size(24);
+            padding-block: fct.size(24);
+        }
+
+        .overlay__link {
+            font-size: 3.5rem;
+        }
+    }
+}

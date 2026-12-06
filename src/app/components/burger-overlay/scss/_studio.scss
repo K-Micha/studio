@@ -1,0 +1,30 @@
+@use '../../../../scss/abstract/functions' as fct;
+
+.overlay--studio,
+.overlay--multi-location {
+    .overlay {
+        &__nav {
+            gap: fct.size(24);
+        }
+
+        &__link {
+            font-size: fct.px-to-rem(44px);
+        }
+    }
+}
+
+@media (max-width: 450px) {
+
+    .overlay--studio,
+    .overlay--multi-location {
+        .overlay {
+            &__nav {
+                gap: fct.size(12);
+            }
+
+            &__link {
+                font-size: fct.px-to-rem(28px);
+            }
+        }
+    }
+}

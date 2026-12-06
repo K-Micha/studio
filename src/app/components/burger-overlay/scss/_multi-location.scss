@@ -1,0 +1,32 @@
+@use '../../../../scss/abstract/functions' as fct;
+@use '../../../../scss/abstract/mixins' as mx;
+
+.overlay--multi-location {
+    .overlay {
+        &__locations {
+            @include mx.flex(row, center, center);
+            flex-wrap: wrap;
+            gap: fct.size(16);
+            width: 100%;
+            margin-bottom: fct.size(24);
+        }
+
+        &__location {
+            padding: fct.size(8) fct.size(16);
+            border: 1px solid #998363;
+            border-radius: fct.size(24);
+            background-color: transparent;
+            color: inherit;
+            font-family: inherit;
+            font-size: fct.px-to-rem(16px);
+            cursor: pointer;
+            transition: color 250ms ease, border-color 250ms ease;
+
+            &:hover,
+            &--active {
+                color: #c4aa7f;
+                border-color: #c4aa7f;
+            }
+        }
+    }
+}

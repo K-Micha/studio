@@ -2,6 +2,7 @@
     [style.color]="content.hero().textColor">
 
     <app-header />
+    <app-burger-overlay [studio]="!mode.freelancer()" />
     <app-demo-aside />
 
     @if (isHome()) {

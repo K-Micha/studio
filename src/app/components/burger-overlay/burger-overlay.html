@@ -1,1 +1,88 @@
-<p>burger-overlay works!</p>
+@if (isOpen()) {
+<div class="overlay"
+    [class.overlay--freelancer]="mode.freelancer()"
+    [class.overlay--studio]="mode.studio() && !mode.multipleLocations()"
+    [class.overlay--multi-location]="mode.multipleLocations()"
+    animate.leave="overlay--leaving">
+
+    <div class="overlay__main">
+
+        <nav class="overlay__nav" aria-label="Main navigation">
+
+            @for (link of links(); track link.target) {
+            <button class="overlay__link"
+                type="button"
+                [class.overlay__link--booking]="link.target === 'booking'"
+                [class.overlay__link--loading]="loadingLink() === link"
+                [disabled]="navigationLocked()"
+                (click)="selectLink(link)">
+
+                {{ link.label }}
+
+            </button>
+            }
+
+        </nav>
+
+    </div>
+
+    <footer class="overlay__footer">
+
+        <div class="overlay__info">
+
+            <div class="overlay__info-item">
+
+                <svg class="overlay__info-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M20 10C20 16 12 22 12 22S4 16 4 10A8 8 0 1 1 20 10Z"
+                        stroke="currentColor" stroke-width="1.5" />
+                    <circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+
+                <div class="overlay__info-text">
+
+                    @if (mode.freelancer()) {
+                    <h3>Service Area</h3>
+                    <p>Salzburg & Surroundings</p>
+                    <span>Further locations on request</span>
+                    } @else {
+                    <h3>Location</h3>
+                    <p>Hauptstraße 12</p>
+                    <p>5302 Henndorf</p>
+                    }
+
+                </div>
+
+            </div>
+
+            <div class="overlay__info-item">
+
+                <svg class="overlay__info-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M7 3L11 7L8 10Q10 15 15 17L18 14L22 18Q21 23 16 21Q4 17 2 7Q2 3 7 3Z"
+                        stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                </svg>
+
+                <div class="overlay__info-text">
+                    <h3>Phone</h3>
+                    <p>+43 676 12345678</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        @if (platforms().length) {
+        <div class="overlay__socials">
+
+            @for (platform of platforms(); track platform) {
+            <div class="overlay__icon-slot">
+                <app-icons [platforms]="[platform]" [links]="socialLinks()" />
+            </div>
+            }
+
+        </div>
+        }
+
+    </footer>
+
+</div>
+}

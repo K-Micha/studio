@@ -1,6 +1,7 @@
-import { Component, inject, signal,HostListener, computed } from '@angular/core';
+import { Component, inject, signal, HostListener, computed, effect } from '@angular/core';
 import { WebsiteModeService } from '../../core/website-mode.service';
 import { WebsiteContentService } from '../../core/website-content.service';
+import { BurgerStateService } from '../../core/burger-state';
 import { BurgerAnimation } from './ts/burger';
 import { HoverAnimation } from './ts/hover-anim';
 
@@ -16,6 +17,8 @@ export class Header {
   readonly hover = new HoverAnimation();
   readonly brand = inject(WebsiteContentService);
 
+  private readonly burgerState = inject(BurgerStateService);
+
   readonly location = signal('Köstendorf');
   readonly locations = computed(() => ['Köstendorf', 'Salzburg', 'Wien'].slice(0, this.mode.locationCount()));
   readonly isLocationOpen = signal(false);
@@ -23,6 +26,19 @@ export class Header {
   readonly language = signal('DE');
   readonly languages = signal(['DE', 'EN']);
   readonly isLanguageOpen = signal(false);
+
+/**
+*Synchronizes the burger animation with the overlay state.
+*/
+  constructor() {
+    effect(() => {
+      if (this.burger.isOpen()) {
+        this.burgerState.open();
+      } else {
+        this.burgerState.close();
+      }
+    });
+  }
 
 /**
 *Selects an available website language.
