@@ -6,9 +6,6 @@
 
 /**
 *Converts pixels to rem units.
-*@param {Number} $px Pixel value.
-*@param {Number} $base Root font size.
-*@return {Number} Value in rem.
 */
 @function px-to-rem($px, $base: 16px) {
   @return math.div($px, $base) * 1rem;
@@ -26,10 +23,6 @@
     @if map.has-key($colors, $name) {
       @return map.get($colors, $name);
     }
-  }
-
-  @if $palette == colors {
-    @return map.get(var.$colors, $name);
   }
 
   @error 'Unknown color "#{$name}" in palette "#{$palette}".';

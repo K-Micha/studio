@@ -1,3 +1,5 @@
+@use 'sass:map';
+
 $colors: (
     overlay-background: #0c0c0c,
     overlay-text: #f3ede3,
@@ -24,6 +26,7 @@ $colors: (
     chat-send-hover: #454545,
     chat-input-border: #ccc,
     chat-footer-border: #ddd,
+    nav-hover: #C4AA7F,
 );
 
 $touch: (
@@ -47,4 +50,13 @@ $circle-loader: (
 $profile: (
     button-shadow: #1413132e,
     button-text: color-mix(in srgb, #866334 30%, #C4AA7F 70%)
+);
+
+$hover-line: (
+    gold-dark: #866334,
+    gold-deep: #A68049,
+    gold: map.get($colors, nav-hover),
+    champagne: #E4CFA7,
+    ivory: #F5E9D4,
+    white: #FFFDF7
 );

@@ -1,6 +1,4 @@
-@use 'sass:map';
 @use 'functions' as fct;
-@use 'variables' as var;
 
 @property --ring-darkness {
     syntax: '<percentage>';
@@ -25,27 +23,27 @@
         linear-gradient(fct.color(background, circle-loader),
             fct.color(background, circle-loader)) padding-box,
         linear-gradient(135deg,
-            map.get(var.$hover-line, gold-dark) 0%,
-            map.get(var.$hover-line, gold-deep) 12%,
-            map.get(var.$hover-line, gold) 25%,
+            fct.color(gold-dark, hover-line) 0%,
+            fct.color(gold-deep, hover-line) 12%,
+            fct.color(gold, hover-line) 25%,
             color-mix(in srgb,
-                map.get(var.$hover-line, champagne),
-                map.get(var.$hover-line, gold) var(--ring-darkness)) 37%,
+                fct.color(champagne, hover-line),
+                fct.color(gold, hover-line) var(--ring-darkness)) 37%,
             color-mix(in srgb,
-                map.get(var.$hover-line, ivory),
-                map.get(var.$hover-line, champagne) var(--ring-darkness)) 45%,
+                fct.color(ivory, hover-line),
+                fct.color(champagne, hover-line) var(--ring-darkness)) 45%,
             color-mix(in srgb,
-                map.get(var.$hover-line, white),
-                map.get(var.$hover-line, champagne) var(--ring-darkness)) 50%,
+                fct.color(white, hover-line),
+                fct.color(champagne, hover-line) var(--ring-darkness)) 50%,
             color-mix(in srgb,
-                map.get(var.$hover-line, ivory),
-                map.get(var.$hover-line, champagne) var(--ring-darkness)) 55%,
+                fct.color(ivory, hover-line),
+                fct.color(champagne, hover-line) var(--ring-darkness)) 55%,
             color-mix(in srgb,
-                map.get(var.$hover-line, champagne),
-                map.get(var.$hover-line, gold) var(--ring-darkness)) 63%,
-            map.get(var.$hover-line, gold) 75%,
-            map.get(var.$hover-line, gold-deep) 88%,
-            map.get(var.$hover-line, gold-dark) 100%) border-box;
+                fct.color(champagne, hover-line),
+                fct.color(gold, hover-line) var(--ring-darkness)) 63%,
+            fct.color(gold, hover-line) 75%,
+            fct.color(gold-deep, hover-line) 88%,
+            fct.color(gold-dark, hover-line) 100%) border-box;
     background-repeat: no-repeat;
     animation: arrow-ring-glint 6s ease-in-out infinite;
     box-shadow:
@@ -92,10 +90,10 @@
             width: fct.size(4);
             height: fct.size(4);
             border-radius: 50%;
-            background: map.get(var.$hover-line, champagne);
+            background: fct.color(champagne, hover-line);
             box-shadow:
-                0 0 fct.size(4) map.get(var.$hover-line, ivory),
-                0 0 fct.px-to-rem(9px) map.get(var.$hover-line, gold),
+                0 0 fct.size(4) fct.color(ivory, hover-line),
+                0 0 fct.px-to-rem(9px) fct.color(gold, hover-line),
                 0 0 fct.px-to-rem(15px) fct.color(dot-glow, circle-loader);
             opacity: 0;
             transform: scale(0);
