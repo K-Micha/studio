@@ -1,14 +1,16 @@
-@use '../../../../scss/abstract/functions' as fct;
+@use 'functions' as fct;
 
-.overlay {
-    @media (min-width: 990px) {
+@media not all and (max-width: fct.breakpoint(laptop)) {
+    .overlay {
         display: none;
     }
+}
 
-    @media (max-width: 850px) {
+@media (max-width: fct.breakpoint(tablet)) {
+    .overlay {
         &--freelancer {
             .overlay__link {
-                font-size: 3rem;
+                font-size: fct.px-to-rem(44px);
             }
 
             .overlay__nav {
@@ -18,7 +20,7 @@
 
         &--studio {
             .overlay__link {
-                font-size: 2.75rem;
+                font-size: fct.px-to-rem(40px);
             }
 
             .overlay__nav {
@@ -28,7 +30,7 @@
 
         &--multi-location {
             .overlay__link {
-                font-size: 2.5rem;
+                font-size: fct.px-to-rem(36px);
             }
 
             .overlay__nav {
@@ -38,43 +40,12 @@
 
         & &__info-text {
             h3 {
-                font-size: 1.625rem;
+                font-size: fct.font-size(24);
             }
 
             p,
             span {
-                font-size: 1rem;
-            }
-        }
-
-        & &__info-icon {
-            width: 1.625rem;
-            height: 1.625rem;
-        }
-    }
-
-    @media (max-width: 750px) {
-        &--freelancer {
-            .overlay__link {
-                font-size: 2.75rem;
-            }
-        }
-
-        &--studio {
-            .overlay__link {
-                font-size: 2.5rem;
-            }
-        }
-
-        &--multi-location {
-            .overlay__link {
-                font-size: 2.25rem;
-            }
-        }
-
-        & &__info-text {
-            h3 {
-                font-size: 1.5rem;
+                font-size: fct.font-size(16);
             }
         }
 
@@ -87,8 +58,47 @@
             padding-inline: fct.size(8);
         }
     }
+}
 
-    @media (max-width: 650px) {
+@media (max-width: fct.breakpoint(mobile)) {
+    .overlay {
+        &--freelancer {
+            .overlay__link {
+                font-size: fct.px-to-rem(40px);
+            }
+
+            .overlay__nav {
+                gap: fct.size(16);
+            }
+        }
+
+        &--studio {
+            .overlay__link {
+                font-size: fct.px-to-rem(36px);
+            }
+
+            .overlay__nav {
+                gap: fct.size(12);
+            }
+        }
+
+        &--multi-location {
+            padding-top: fct.px-to-rem(144px);
+
+            .overlay__link {
+                font-size: fct.px-to-rem(34px);
+            }
+
+            .overlay__nav {
+                gap: fct.size(8);
+            }
+        }
+
+        &--freelancer,
+        &--studio {
+            padding-top: fct.px-to-rem(80px);
+        }
+
         & &__info {
             grid-template-columns: minmax(0, 1fr);
         }
@@ -100,12 +110,17 @@
             &:first-child {
                 order: 2;
                 border-right: none;
-                border-top: 1px solid #998363;
+                border-top: 1px solid fct.color(overlay-divider);
             }
 
             &:last-child {
                 order: 1;
             }
+        }
+
+        & &__main,
+        & &__footer {
+            padding-inline: fct.px-to-rem(14px);
         }
 
         & &__footer {
@@ -115,20 +130,14 @@
         & &__socials {
             margin-top: fct.size(20);
         }
+    }
+}
 
+@media (max-width: fct.breakpoint(mobile-small)) {
+    .overlay {
         &--freelancer {
             .overlay__link {
-                font-size: 2.5rem;
-            }
-
-            .overlay__nav {
-                gap: fct.size(16);
-            }
-        }
-
-        &--studio {
-            .overlay__link {
-                font-size: 2.25rem;
+                font-size: fct.font-size(32);
             }
 
             .overlay__nav {
@@ -136,62 +145,35 @@
             }
         }
 
-        &--multi-location {
+        &--studio {
             .overlay__link {
-                font-size: 2.125rem;
+                font-size: fct.px-to-rem(30px);
             }
 
             .overlay__nav {
                 gap: fct.size(8);
             }
         }
-    }
-
-    @media (max-width: 550px) {
-
-        & &__main,
-        & &__footer {
-            padding-inline: 0.875rem;
-        }
-
-        &--freelancer,
-        &--studio {
-            padding-top: 5rem;
-        }
-
-        &--multi-location {
-            padding-top: 9rem;
-        }
-    }
-
-    @media (max-width: 450px) {
-        &--freelancer {
-            .overlay__link {
-                font-size: 2.25rem;
-            }
-        }
-
-        &--studio {
-            .overlay__link {
-                font-size: 2rem;
-            }
-        }
 
         &--multi-location {
             .overlay__link {
-                font-size: 1.875rem;
+                font-size: fct.px-to-rem(28px);
+            }
+
+            .overlay__nav {
+                gap: fct.size(4);
             }
         }
 
         & &__info-text {
             h3 {
-                font-size: 1.375rem;
+                font-size: fct.px-to-rem(22px);
             }
         }
 
         & &__info-icon {
-            width: 1.375rem;
-            height: 1.375rem;
+            width: fct.px-to-rem(22px);
+            height: fct.px-to-rem(22px);
         }
 
         & &__icon-slot {
@@ -203,45 +185,21 @@
                 height: 100%;
             }
         }
-    }
-
-    @media (max-width: 380px) {
-        &--freelancer {
-            .overlay__link {
-                font-size: 2rem;
-            }
-
-            .overlay__nav {
-                gap: fct.size(12);
-            }
-        }
-
-        &--studio {
-            .overlay__link {
-                font-size: 1.875rem;
-            }
-
-            .overlay__nav {
-                gap: fct.size(8);
-            }
-        }
-
-        &--multi-location {
-            .overlay__link {
-                font-size: 1.75rem;
-            }
-
-            .overlay__nav {
-                gap: fct.size(4);
-            }
-        }
 
         & &__socials {
             gap: fct.size(20);
         }
     }
 
-    @media (max-height: 850px) {
+    :host ::ng-deep .overlay__icon-slot app-icons img,
+    :host ::ng-deep .overlay__icon-slot app-icons svg {
+        width: fct.size(32);
+        height: fct.size(32);
+    }
+}
+
+@media (max-height: 850px) {
+    .overlay {
 
         &--freelancer,
         &--studio,
@@ -253,7 +211,7 @@
         }
 
         & &__footer {
-            padding-block: 1.75rem fct.size(20);
+            padding-block: fct.px-to-rem(28px) fct.size(20);
         }
 
         & &__info-item {
@@ -264,18 +222,20 @@
             margin-top: fct.size(16);
         }
     }
+}
 
-    @media (max-height: 700px) {
+@media (max-height: 700px) {
+    .overlay {
         &--freelancer {
             .overlay__link {
-                font-size: 1.875rem;
+                font-size: fct.px-to-rem(30px);
             }
         }
 
         &--studio,
         &--multi-location {
             .overlay__link {
-                font-size: 1.75rem;
+                font-size: fct.px-to-rem(28px);
             }
         }
 
@@ -296,8 +256,10 @@
             margin-top: fct.size(12);
         }
     }
+}
 
-    @media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
+    .overlay {
 
         & &__main,
         & &__footer {
@@ -307,14 +269,5 @@
         & &__link::after {
             transition: none;
         }
-    }
-}
-
-@media (max-width: 450px) {
-
-    :host ::ng-deep .overlay__icon-slot app-icons img,
-    :host ::ng-deep .overlay__icon-slot app-icons svg {
-        width: fct.size(32);
-        height: fct.size(32);
     }
 }

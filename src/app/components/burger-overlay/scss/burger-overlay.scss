@@ -1,5 +1,5 @@
-@use '../../../../scss/abstract/functions' as fct;
-@use '../../../../scss/abstract/mixins' as mx;
+@use 'functions' as fct;
+@use 'mixins' as mx;
 @use 'freelancer';
 @use 'studio';
 @use 'multi-location';
@@ -13,8 +13,8 @@
     @include mx.flex(column, flex-start, stretch);
     width: 100%;
     height: 100dvh;
-    background-color: #0c0c0c;
-    color: #f3ede3;
+    background-color: fct.color(overlay-background);
+    color: fct.color(overlay-text);
     overflow: hidden;
     overscroll-behavior: contain;
     box-sizing: border-box;
@@ -36,7 +36,7 @@
     &__link {
         position: relative;
         @include mx.flex(row, center, center);
-        min-height: 2.75rem;
+        min-height: fct.px-to-rem(44px);
         max-width: 100%;
         padding: fct.size(4) 0;
         border: none;
@@ -70,11 +70,11 @@
         }
 
         &--booking {
-            color: #c4aa7f;
+            color: fct.color(nav-hover);
         }
 
         &--loading {
-            color: #c4aa7f;
+            color: fct.color(nav-hover);
 
             &::after {
                 transition: none;
@@ -87,8 +87,8 @@
         position: relative;
         flex-shrink: 0;
         padding: fct.size(40) fct.size(24) fct.size(24);
-        background-color: #191919;
-        clip-path: polygon(0 0, 100% 1.25rem, 100% 100%, 0 100%);
+        background-color: fct.color(overlay-footer);
+        clip-path: polygon(0 0, 100% fct.size(20), 100% 100%, 0 100%);
         animation: burger-footer-in 600ms ease both;
     }
 
@@ -96,7 +96,7 @@
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         width: 100%;
-        max-width: 47.5rem;
+        max-width: fct.px-to-rem(760px);
         margin-inline: auto;
     }
 
@@ -107,16 +107,16 @@
         padding: fct.size(12);
 
         &:first-child {
-            border-right: 1px solid #998363;
+            border-right: 1px solid fct.color(overlay-divider);
         }
     }
 
     &__info-icon {
         display: block;
         flex-shrink: 0;
-        width: 1.75rem;
-        height: 1.75rem;
-        margin-top: 0.125rem;
+        width: fct.px-to-rem(28px);
+        height: fct.px-to-rem(28px);
+        margin-top: fct.px-to-rem(2px);
     }
 
     &__info-text {
@@ -124,14 +124,14 @@
 
         h3 {
             margin: 0 0 fct.size(8);
-            font-size: 1.75rem;
+            font-size: fct.px-to-rem(28px);
             font-weight: 500;
             line-height: 1.2;
         }
 
         p {
             margin: 0;
-            font-size: 1.125rem;
+            font-size: fct.font-size(18);
             line-height: 1.4;
             overflow-wrap: anywhere;
         }
@@ -139,9 +139,9 @@
         span {
             display: block;
             margin-top: fct.size(4);
-            font-size: 1.125rem;
+            font-size: fct.font-size(18);
             line-height: 1.4;
-            color: #b9b5b0;
+            color: fct.color(overlay-text-muted);
             overflow-wrap: anywhere;
         }
     }
@@ -179,7 +179,7 @@
     .overlay {
         &__link {
             &:hover:not(:disabled) {
-                color: #c4aa7f;
+                color: fct.color(nav-hover);
 
                 &::after {
                     transform: scaleX(1);
