@@ -1,27 +1,28 @@
+@use 'functions' as fct;
 @use '../../../../scss/components/carousel';
 
 .carousel {
-    --sf-carousel-focus-y: calc(min(250px, 75vw) * 0.56);
-    --sf-carousel-inner-offset: clamp(195px, 23%, 320px);
-    --sf-carousel-outer-offset: max(0px, calc(50% - 24px - 87.5px));
+    --sf-carousel-focus-y: calc(min(#{fct.px-to-rem(250px)}, 75vw) * 0.56);
+    --sf-carousel-inner-offset: clamp(#{fct.px-to-rem(195px)}, 23%, #{fct.px-to-rem(320px)});
+    --sf-carousel-outer-offset: max(0rem, calc(50% - #{fct.size(24)} - #{fct.px-to-rem(87.5px)}));
     --sf-carousel-inner-opacity: 0.45;
     --sf-carousel-outer-opacity: 0.2;
 
     width: 100%;
 
     &__heading {
-        margin-bottom: 48px;
+        margin-bottom: fct.size(48);
     }
 
     &__list {
-        min-height: 450px;
+        min-height: fct.px-to-rem(450px);
         user-select: none;
         -webkit-user-select: none;
         touch-action: pan-y;
     }
 
     &__wrapper {
-        width: 250px;
+        width: fct.px-to-rem(250px);
         max-width: 75vw;
         min-width: 0;
     }

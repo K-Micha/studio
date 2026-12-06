@@ -27,6 +27,11 @@ $colors: (
     chat-input-border: #ccc,
     chat-footer-border: #ddd,
     nav-hover: #C4AA7F,
+    services-text: #29231f,
+    services-eyebrow: #ad876c,
+    services-dot-border: #a6a6a6,
+    services-dot-active: #777,
+    services-hover-border: #a8a8a8,
 );
 
 $touch: (
@@ -59,4 +64,11 @@ $hover-line: (
     champagne: #E4CFA7,
     ivory: #F5E9D4,
     white: #FFFDF7
+);
+
+$services-preview: (
+    silver-dark: map.get($colors, services-dot-active),
+    silver-medium: #b1b1b1,
+    silver-light: #d5d5d5,
+    silver-muted: #a0a0a0
 );

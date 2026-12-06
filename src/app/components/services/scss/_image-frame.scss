@@ -1,30 +1,32 @@
+@use 'functions' as fct;
+
 :is(.single__preview,
     .grid__preview,
     .carousel__preview) {
     position: relative;
     display: block;
     width: 100%;
-    max-width: 250px;
+    max-width: fct.px-to-rem(250px);
     aspect-ratio: 25 / 28;
     align-self: flex-start;
-    padding: 1px;
+    padding: fct.px-to-rem(1px);
     box-sizing: border-box;
     overflow: hidden;
-    border-radius: 12px;
+    border-radius: fct.size(12);
 
     background-image:
         linear-gradient(115deg,
             transparent 36%,
-            rgba(255, 255, 255, 0.08) 44%,
-            rgba(255, 255, 255, 0.65) 50%,
-            rgba(255, 255, 255, 0.08) 56%,
+            rgba(fct.color(white), 0.08) 44%,
+            rgba(fct.color(white), 0.65) 50%,
+            rgba(fct.color(white), 0.08) 56%,
             transparent 64%),
         linear-gradient(135deg,
-            #777777 0%,
-            #b1b1b1 25%,
-            #d5d5d5 45%,
-            #a0a0a0 70%,
-            #777777 100%);
+            fct.color(silver-dark, services-preview) 0%,
+            fct.color(silver-medium, services-preview) 25%,
+            fct.color(silver-light, services-preview) 45%,
+            fct.color(silver-muted, services-preview) 70%,
+            fct.color(silver-dark, services-preview) 100%);
 
     background-size:
         250% 100%,
@@ -44,7 +46,7 @@
         height: 100%;
         object-fit: cover;
         object-position: center;
-        border-radius: 10px;
+        border-radius: fct.px-to-rem(10px);
     }
 }
 

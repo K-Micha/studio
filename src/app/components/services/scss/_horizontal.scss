@@ -1,44 +1,45 @@
-@use '../../../../scss/abstract/mixins' as mx;
+@use 'functions' as fct;
+@use 'mixins' as mx;
 
 :is(.single__card, .grid--two .grid__card) {
     @include mx.flex(row, flex-start, stretch);
     position: relative;
-    gap: 24px;
+    gap: fct.size(24);
 }
 
 :is(.single .single__details, .grid--two .grid__details) {
     flex: 1 1 0;
     align-self: stretch;
     min-width: 0;
-    padding: 0 0 58px;
+    padding: 0 0 fct.px-to-rem(58px);
     overflow-wrap: break-word;
 
     h3 {
-        font-size: 36px;
+        font-size: fct.px-to-rem(36px);
         line-height: 1.2;
     }
 
     p {
-        font-size: 24px;
+        font-size: fct.font-size(24);
     }
 }
 
 :is(.single__card > .single__arrow,
     .grid--two .grid__card > .grid__arrow) {
     position: absolute;
-    right: 12px;
-    bottom: 12px;
+    right: fct.size(12);
+    bottom: fct.size(12);
     z-index: 2;
-    width: 48px;
-    height: 48px;
-    font-size: 28px;
+    width: fct.size(48);
+    height: fct.size(48);
+    font-size: fct.px-to-rem(28px);
 }
 
 .single {
     display: grid;
     grid-template-columns: minmax(0, 30%) minmax(0, 1fr);
     align-items: center;
-    gap: 24px;
+    gap: fct.size(24);
 
     &__heading {
         flex-direction: column;
@@ -63,8 +64,12 @@
     }
 
     &__preview-frame {
-        flex: 0 0 clamp(110px, 20vw, 220px);
-        width: clamp(110px, 20vw, 220px);
+        flex: 0 0 clamp(fct.px-to-rem(110px),
+                20vw,
+                fct.px-to-rem(220px));
+        width: clamp(fct.px-to-rem(110px),
+                20vw,
+                fct.px-to-rem(220px));
         max-width: 100%;
         min-width: 0;
     }
@@ -81,25 +86,25 @@
 
     .grid__list {
         align-items: stretch;
-        gap: 42px;
-        margin-top: 34px;
+        gap: fct.px-to-rem(42px);
+        margin-top: fct.px-to-rem(34px);
     }
 
     .grid__wrapper {
         @include mx.flex(row, flex-start, stretch);
-        flex: 0 1 calc(50% - 21px);
+        flex: 0 1 calc(50% - #{fct.px-to-rem(21px)});
         min-width: 0;
     }
 
     .grid__card {
         width: 100%;
-        max-width: 550px;
+        max-width: fct.px-to-rem(550px);
         height: 100%;
     }
 
     .grid__preview-frame {
-        flex: 0 1 250px;
-        width: 250px;
+        flex: 0 1 fct.px-to-rem(250px);
+        width: fct.px-to-rem(250px);
         min-width: 0;
     }
 

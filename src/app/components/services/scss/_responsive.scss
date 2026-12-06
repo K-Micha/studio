@@ -37,7 +37,6 @@
         }
     }
 
-
     @media (max-width: 999px) {
         .carousel {
             --sf-carousel-inner-offset: clamp(150px, 27vw, 240px);
@@ -63,7 +62,6 @@
             }
         }
     }
-
 
     @media (max-width: 850px) {
         .single {
@@ -164,6 +162,20 @@
 
         .single__wrapper {
             justify-content: center;
+        }
+    }
+
+    @media (min-width: 531px) and (max-width: 650px) {
+        .carousel {
+            --sf-carousel-inner-offset: clamp(120px, 23vw, 150px);
+
+            &__list {
+                overflow: clip;
+            }
+
+            &__wrapper {
+                width: clamp(180px, 42vw, 240px);
+            }
         }
     }
 

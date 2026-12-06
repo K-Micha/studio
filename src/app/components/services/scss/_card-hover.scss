@@ -1,3 +1,5 @@
+@use 'functions' as fct;
+
 :is(.single__card, .grid__card, .carousel__card) {
     transform: scale(1);
     transition:
@@ -13,9 +15,9 @@
 
             &::before,
             &::after {
-                inset: -12px;
+                inset: fct.px-to-rem(-12px);
                 opacity: 0.75;
-                filter: drop-shadow(0 0 3px rgba(168, 168, 168, 0.4));
+                filter: drop-shadow(0 0 fct.px-to-rem(3px) rgba(fct.color(services-hover-border), 0.4));
             }
         }
     }
@@ -28,10 +30,10 @@
     &::after {
         content: '';
         position: absolute;
-        inset: -8px;
+        inset: fct.px-to-rem(-8px);
         z-index: 2;
-        border: 1.5px solid #a8a8a8;
-        border-radius: 8px;
+        border: fct.px-to-rem(1.5px) solid fct.color(services-hover-border);
+        border-radius: fct.size(8);
         box-sizing: border-box;
         pointer-events: none;
         opacity: 0;
@@ -40,14 +42,14 @@
 
     &::before {
         mask:
-            linear-gradient(#000 0 0) top left / 22px 22px no-repeat,
-            linear-gradient(#000 0 0) bottom right / 22px 22px no-repeat;
+            linear-gradient(#000 0 0) top left / fct.px-to-rem(22px) fct.px-to-rem(22px) no-repeat,
+            linear-gradient(#000 0 0) bottom right / fct.px-to-rem(22px) fct.px-to-rem(22px) no-repeat;
     }
 
     &::after {
         mask:
-            linear-gradient(#000 0 0) top right / 22px 22px no-repeat,
-            linear-gradient(#000 0 0) bottom left / 22px 22px no-repeat;
+            linear-gradient(#000 0 0) top right / fct.px-to-rem(22px) fct.px-to-rem(22px) no-repeat,
+            linear-gradient(#000 0 0) bottom left / fct.px-to-rem(22px) fct.px-to-rem(22px) no-repeat;
     }
 }
 
@@ -87,7 +89,7 @@
     }
 
     .carousel {
-        --sf-carousel-hover-pull: 16px;
+        --sf-carousel-hover-pull: #{fct.size(16)};
 
         .sf-carousel__slide.is-prev,
         .sf-carousel__slide.is-next {
@@ -115,7 +117,7 @@
             z-index: 3;
             opacity: 0.65;
             transform: translateX(-50%) scale(0.85);
-            filter: blur(0.5px);
+            filter: blur(fct.px-to-rem(0.5px));
         }
 
         .sf-carousel__track:has(.sf-carousel__slide.is-prev:hover) {
@@ -148,9 +150,9 @@
     }
 }
 
-@media (hover: hover) and (pointer: fine) and (max-width: 1199px) {
+@media (hover: hover) and (pointer: fine) and (max-width: fct.px-to-rem(1199px)) {
     .carousel {
-        --sf-carousel-hover-pull: 6px;
+        --sf-carousel-hover-pull: #{fct.size(6)};
     }
 }
 
@@ -159,7 +161,7 @@
 
         &::before,
         &::after {
-            inset: -12px;
+            inset: fct.px-to-rem(-12px);
             opacity: 0.75;
         }
     }
@@ -191,7 +193,7 @@
 
             &::before,
             &::after {
-                inset: -8px;
+                inset: fct.px-to-rem(-8px);
                 opacity: 0;
                 filter: none;
             }

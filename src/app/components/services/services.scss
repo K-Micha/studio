@@ -1,4 +1,4 @@
-@use '../../../scss/abstract/functions' as fct;
+@use 'functions' as fct;
 
 @use './scss/horizontal';
 @use './scss/grid';
@@ -8,25 +8,25 @@
 @use './scss/responsive' as responsive;
 
 .services {
-    padding-block: 24px;
-    background: #fff;
-    color: #29231f;
+    padding-block: fct.size(24);
+    background: fct.color(white);
+    color: fct.color(services-text);
 
     &__container {
         width: 100%;
-        max-width: 1440px;
+        max-width: fct.px-to-rem(1440px);
         margin: 0 auto;
-        padding-inline: 40px;
+        padding-inline: fct.size(40);
         box-sizing: border-box;
     }
 
     &__eyebrow {
         display: block;
-        margin-bottom: 24px;
-        color: #ad876c;
-        font-size: 16px;
+        margin-bottom: fct.size(24);
+        color: fct.color(services-eyebrow);
+        font-size: fct.font-size(16);
         font-weight: 600;
-        letter-spacing: 1.5px;
+        letter-spacing: fct.px-to-rem(1.5px);
         text-transform: uppercase;
     }
 }
@@ -34,20 +34,20 @@
 :is(.single__heading, .grid__heading, .carousel__heading) {
     display: flex;
     justify-content: space-between;
-    gap: 32px;
+    gap: fct.size(32);
 
     h2 {
         margin: 0;
-        font-size: 48px;
+        font-size: fct.px-to-rem(48px);
         font-weight: 400;
         line-height: 1.1;
-        letter-spacing: -0.5px;
+        letter-spacing: fct.px-to-rem(-0.5px);
     }
 
     p {
-        max-width: 420px;
+        max-width: fct.px-to-rem(420px);
         margin: 0;
-        font-size: 24px;
+        font-size: fct.font-size(24);
         line-height: 1.4;
     }
 }
@@ -65,19 +65,19 @@
 
 :is(.single__details, .grid__details, .carousel__details) {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 38px;
+    grid-template-columns: minmax(0, 1fr) fct.px-to-rem(38px);
     grid-template-rows: auto auto;
     align-content: start;
     align-items: center;
-    column-gap: 12px;
-    row-gap: 12px;
+    column-gap: fct.size(12);
+    row-gap: fct.size(12);
     min-width: 0;
-    padding-top: 16px;
+    padding-top: fct.size(16);
 
     h3 {
         grid-column: 1 / -1;
         margin: 0;
-        font-size: 24px;
+        font-size: fct.font-size(24);
         font-weight: 500;
         line-height: 1.3;
     }
@@ -85,7 +85,7 @@
     p {
         grid-column: 1;
         margin: 0;
-        font-size: 16px;
+        font-size: fct.font-size(16);
         line-height: 1.5;
         overflow-wrap: break-word;
     }
@@ -100,51 +100,51 @@
     cursor: pointer;
 
     &:focus-visible {
-        outline: 2px solid #c4aa7f;
-        outline-offset: 5px;
-        border-radius: 8px;
+        outline: fct.px-to-rem(2px) solid fct.color(nav-hover);
+        outline-offset: fct.px-to-rem(5px);
+        border-radius: fct.size(8);
     }
 }
 
 .carousel-indicator {
     position: relative;
-    width: 72px;
-    height: 16px;
-    margin: 24px auto 0;
+    width: fct.px-to-rem(72px);
+    height: fct.size(16);
+    margin: fct.size(24) auto 0;
     overflow: hidden;
     pointer-events: none;
 
     &__track {
         position: absolute;
-        top: 2px;
-        left: -30px;
+        top: fct.px-to-rem(2px);
+        left: fct.px-to-rem(-30px);
         display: flex;
         align-items: center;
-        gap: 18px;
+        gap: fct.px-to-rem(18px);
         width: max-content;
     }
 
     &__dot,
     &__active {
         display: block;
-        flex: 0 0 12px;
-        width: 12px;
-        height: 12px;
+        flex: 0 0 fct.size(12);
+        width: fct.size(12);
+        height: fct.size(12);
         box-sizing: border-box;
         border-radius: 50%;
     }
 
     &__dot {
-        border: 1px solid #a6a6a6;
+        border: fct.px-to-rem(1px) solid fct.color(services-dot-border);
         background: transparent;
     }
 
     &__active {
         position: absolute;
-        top: 2px;
-        left: 30px;
-        border: 1px solid #777;
-        background: #777;
+        top: fct.px-to-rem(2px);
+        left: fct.px-to-rem(30px);
+        border: fct.px-to-rem(1px) solid fct.color(services-dot-active);
+        background: fct.color(services-dot-active);
         transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
