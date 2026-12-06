@@ -1,8 +1,7 @@
-@use 'burger.scss';
-@use 'media.scss';
-@use '../../../../scss/abstract/functions' as fct;
-@use '../../../../scss/abstract/mixins' as mx;
-@use '../../../../scss/abstract/variables' as var;
+@use 'burger';
+@use 'media';
+@use 'functions' as fct;
+@use 'mixins' as mx;
 @use '../../../../scss/components/dropdown';
 
 .header {

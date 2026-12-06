@@ -1,7 +1,7 @@
-@use '../../../../scss/abstract/functions' as fct;
+@use 'functions' as fct;
 
 .burger {
-  right: 30px;
+  right: fct.px-to-rem(30px);
   position: relative;
   display: block;
   width: fct.size(40);
