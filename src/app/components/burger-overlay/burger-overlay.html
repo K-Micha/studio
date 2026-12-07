@@ -1,20 +1,37 @@
 @if (isOpen()) {
-<div class="overlay"
-    [class.overlay--freelancer]="mode.freelancer()"
+<div class="overlay" [class.overlay--freelancer]="mode.freelancer()"
     [class.overlay--studio]="mode.studio() && !mode.multipleLocations()"
-    [class.overlay--multi-location]="mode.multipleLocations()"
-    animate.leave="overlay--leaving">
+    [class.overlay--multi-location]="mode.multipleLocations()" animate.leave="overlay--leaving">
 
     <div class="overlay__main">
 
         <nav class="overlay__nav" aria-label="Main navigation">
 
+            @if (isSubPage()) {
+
+            @if (mode.freelancer()) {
+            <button class="overlay__link" type="button"
+                [class.overlay__link--loading]="loadingLink()?.target === 'portfolio'" [disabled]="navigationLocked()"
+                (click)="selectLink({ label: 'PORTFOLIO', target: 'portfolio' })">
+
+                PORTFOLIO
+
+            </button>
+            } @else if (mode.studio()) {
+            <button class="overlay__link" type="button"
+                [class.overlay__link--loading]="loadingLink()?.target === 'home'" [disabled]="navigationLocked()"
+                (click)="selectLink({ label: 'HOME', target: 'home' })">
+
+                HOME
+
+            </button>
+            }
+
+            }
+
             @for (link of links(); track link.target) {
-            <button class="overlay__link"
-                type="button"
-                [class.overlay__link--booking]="link.target === 'booking'"
-                [class.overlay__link--loading]="loadingLink() === link"
-                [disabled]="navigationLocked()"
+            <button class="overlay__link" type="button" [class.overlay__link--booking]="link.target === 'booking'"
+                [class.overlay__link--loading]="loadingLink() === link" [disabled]="navigationLocked()"
                 (click)="selectLink(link)">
 
                 {{ link.label }}
@@ -33,8 +50,8 @@
             <div class="overlay__info-item">
 
                 <svg class="overlay__info-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M20 10C20 16 12 22 12 22S4 16 4 10A8 8 0 1 1 20 10Z"
-                        stroke="currentColor" stroke-width="1.5" />
+                    <path d="M20 10C20 16 12 22 12 22S4 16 4 10A8 8 0 1 1 20 10Z" stroke="currentColor"
+                        stroke-width="1.5" />
                     <circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="1.5" />
                 </svg>
 
@@ -57,8 +74,8 @@
             <div class="overlay__info-item">
 
                 <svg class="overlay__info-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M7 3L11 7L8 10Q10 15 15 17L18 14L22 18Q21 23 16 21Q4 17 2 7Q2 3 7 3Z"
-                        stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                    <path d="M7 3L11 7L8 10Q10 15 15 17L18 14L22 18Q21 23 16 21Q4 17 2 7Q2 3 7 3Z" stroke="currentColor"
+                        stroke-width="1.5" stroke-linejoin="round" />
                 </svg>
 
                 <div class="overlay__info-text">

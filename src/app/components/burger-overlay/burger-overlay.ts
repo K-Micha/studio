@@ -1,4 +1,7 @@
 import { Component, computed, effect, inject, input, output, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router } from '@angular/router';
+import { filter, map } from 'rxjs';
 import { BurgerStateService } from '../../core/burger-state';
 import { WebsiteModeService } from '../../core/website-mode.service';
 import { FREELANCER_CONTENT } from '../../core/content/freelancer.content';
@@ -17,6 +20,7 @@ export type OverlayLink = {
 })
 export class BurgerOverlay {
   private readonly burgerState = inject(BurgerStateService);
+  private readonly router = inject(Router);
 
   readonly mode = inject(WebsiteModeService);
   readonly isOpen = this.burgerState.isOpen;
@@ -24,6 +28,14 @@ export class BurgerOverlay {
   readonly selected = output<OverlayLink>();
   readonly loadingLink = signal<OverlayLink | null>(null);
   readonly navigationLocked = computed(() => this.loadingLink() !== null);
+
+  readonly isSubPage = toSignal(
+    this.router.events.pipe(
+      filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+      map(event => event.urlAfterRedirects.split('?')[0] !== '/')
+    ),
+    { initialValue: this.router.url.split('?')[0] !== '/' }
+  );
 
   readonly socialLinks = input<IconLinks>(FREELANCER_CONTENT.socials);
 
@@ -45,14 +57,12 @@ export class BurgerOverlay {
   );
 
   readonly freelancerLinks: OverlayLink[] = [
-    { label: 'PORTFOLIO', target: 'portfolio' },
     { label: 'ABOUT ME', target: 'about' },
     { label: 'SERVICES', target: 'services' },
     { label: 'BOOK NOW', target: 'booking' }
   ];
 
   readonly studioLinks: OverlayLink[] = [
-    { label: 'HOME', target: 'home' },
     { label: 'ABOUT US', target: 'about' },
     { label: 'SERVICES', target: 'services' },
     { label: 'TEAM', target: 'team' },

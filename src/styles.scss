@@ -8,11 +8,25 @@ app-root {
     margin-inline: auto;
 }
 
-*{
+* {
     margin: 0;
     padding: 0;
 }
 
 body:has(dialog.chat[open]) {
+    overflow: hidden;
+}
+
+body:has(.overlay) {
+    overflow: hidden;
+}
+
+html {
+    scrollbar-gutter: stable;
+    scrollbar-width: none;
+    scrollbar-color: #555 transparent;
+}
+
+html:has(.overlay) {
     overflow: hidden;
 }
