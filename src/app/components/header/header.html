@@ -16,14 +16,16 @@
 
       <nav #nav class="nav" aria-label="Main navigation" (pointerleave)="hover.leave(nav, line)">
 
+        @if (isSubPage()) {
         @if (mode.freelancer()) {
         <div class="nav__item nav__item--portfolio" (pointerenter)="hover.enter($event, nav, line)">
           <p class="nav__text">PORTFOLIO</p>
         </div>
         } @else if (mode.studio()) {
-        <div class="nav__item--home" (pointerenter)="hover.enter($event, nav, line)">
+        <div class="nav__item nav__item--home" (pointerenter)="hover.enter($event, nav, line)">
           <p class="nav__text">HOME</p>
         </div>
+        }
         }
 
         @if (mode.freelancer()) {

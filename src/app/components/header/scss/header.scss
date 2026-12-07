@@ -41,13 +41,6 @@
     &__item {
         flex-shrink: 0;
         white-space: nowrap;
-
-        &--portfolio {
-            display: none;
-        }
-        &--home{
-            display: none;
-        }
     }
 
     &__text {
