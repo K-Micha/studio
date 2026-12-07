@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject, input, output, signal } from '@angular/core';
+import { Component, computed, DestroyRef, effect, inject, input, output, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter, map } from 'rxjs';
@@ -21,6 +21,8 @@ export type OverlayLink = {
 export class BurgerOverlay {
   private readonly burgerState = inject(BurgerStateService);
   private readonly router = inject(Router);
+  private readonly destroyRef = inject(DestroyRef);
+  private selectionTimer?: ReturnType<typeof setTimeout>;
 
   readonly mode = inject(WebsiteModeService);
   readonly isOpen = this.burgerState.isOpen;
@@ -74,24 +76,32 @@ export class BurgerOverlay {
   );
 
 /**
-*Resets the navigation state when the overlay closes.
+*Resets pending navigation when the overlay closes.
 */
   constructor() {
     effect(() => {
-      if (!this.isOpen()) {
-        this.loadingLink.set(null);
-      }
+      if (this.isOpen()) return;
+      clearTimeout(this.selectionTimer);
+      this.loadingLink.set(null);
     });
+
+    this.destroyRef.onDestroy(() => clearTimeout(this.selectionTimer));
   }
 
 /**
-*Selects a link and locks the navigation.
+*Selects a link and waits for its loading animation.
 *@param {OverlayLink} link Selected navigation link.
 */
   selectLink(link: OverlayLink): void {
     if (this.navigationLocked()) return;
+    if (link.target === 'home' || link.target === 'portfolio') {
+      this.selected.emit(link);
+      return;
+    }
     this.loadingLink.set(link);
-    this.selected.emit(link);
+    this.selectionTimer = setTimeout(() => {
+      if (this.isOpen()) this.selected.emit(link);
+    }, 600);
   }
 
 /**
