@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common';
 import { Component, inject, signal, HostListener, effect } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
@@ -23,6 +24,7 @@ export class Header {
 
   private readonly burgerState = inject(BurgerStateService);
   private readonly router = inject(Router);
+  private readonly document = inject(DOCUMENT);
 
   readonly language = signal('DE');
   readonly languages = signal(['DE', 'EN']);
@@ -46,6 +48,17 @@ export class Header {
       } else {
         this.burgerState.close();
       }
+    });
+  }
+
+/**
+*Scrolls smoothly to a section by its ID.
+*@param {string} target Target section ID.
+*/
+  scrollToSection(target: string): void {
+    this.document.getElementById(target)?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'center'
     });
   }
 

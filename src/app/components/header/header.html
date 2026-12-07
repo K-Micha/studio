@@ -29,16 +29,16 @@
         }
 
         @if (mode.freelancer()) {
-        <div class="nav__item" (pointerenter)="hover.enter($event, nav, line)">
+        <div class="nav__item" (pointerenter)="hover.enter($event, nav, line)" (click)="scrollToSection('about')">
           <p class="nav__text">ABOUT ME</p>
         </div>
         } @else if (mode.studio()) {
-        <div class="nav__item" (pointerenter)="hover.enter($event, nav, line)">
+        <div class="nav__item" (pointerenter)="hover.enter($event, nav, line)" (click)="scrollToSection('about')">
           <p class="nav__text">ABOUT US</p>
         </div>
         }
 
-        <div class="nav__item" (pointerenter)="hover.enter($event, nav, line)">
+        <div class="nav__item" (pointerenter)="hover.enter($event, nav, line)" (click)="scrollToSection('services')">
           <p class="nav__text">SERVICES</p>
         </div>
 
@@ -48,7 +48,7 @@
         </div>
         }
 
-        <div class="nav__item" (pointerenter)="hover.enter($event, nav, line)">
+        <div class="nav__item" (pointerenter)="hover.enter($event, nav, line)" (click)="scrollToSection('booking')">
           <p class="nav__text">CONTACT</p>
         </div>
 

@@ -41,6 +41,8 @@
     &__item {
         flex-shrink: 0;
         white-space: nowrap;
+        cursor: pointer;
+        user-select: none;
     }
 
     &__text {
