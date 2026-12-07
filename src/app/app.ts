@@ -1,14 +1,16 @@
 import { Component, inject, signal } from '@angular/core';
-import { NavigationEnd, Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
 import { WebsiteModeService } from './core/website-mode.service';
 import { WebsiteContentService } from './core/website-content.service';
-import { SHARED_IMPORTS, FREELANCER_IMPORTS } from './imports';
+import { SHARED_IMPORTS } from './imports';
+import { Hero } from './components/hero/hero';
+import { Touch } from './animations/touch/touch';
+import { Services } from './components/services/services';
+import { AboutMe } from './components/about-me/about-me';
 import { Reviews } from './components/reviews/reviews';
-import { BurgerOverlay } from './components/burger-overlay/burger-overlay';
-import { ChatBubble } from './shared/chat/chat-bubble/chat-bubble';
-import { ChatOverlay } from './shared/chat/chat-overlay/chat-overlay';
+import { Footer } from './components/footer/footer';
 
 /**
 *Root component of the StudioFlow website.
@@ -17,11 +19,12 @@ import { ChatOverlay } from './shared/chat/chat-overlay/chat-overlay';
   selector: 'app-root',
   imports: [
     ...SHARED_IMPORTS,
-    ...FREELANCER_IMPORTS,
+    Hero,
+    Touch,
+    Services,
+    AboutMe,
     Reviews,
-    BurgerOverlay,
-    ChatBubble,
-    ChatOverlay
+    Footer
   ],
   templateUrl: './app.html',
   styleUrl: './app.scss'
