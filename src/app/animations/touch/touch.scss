@@ -53,18 +53,14 @@
         stroke: fct.color(trail-light, touch);
 
         filter:
-            drop-shadow(-1px -1px 0 fct.color(highlight, touch))
-            drop-shadow(1px 2px 1px fct.color(shadow, touch))
-            drop-shadow(0 3px 4px fct.color(depth, touch));
+            drop-shadow(-1px -1px 0 fct.color(highlight, touch)) drop-shadow(1px 2px 1px fct.color(shadow, touch)) drop-shadow(0 3px 4px fct.color(depth, touch));
     }
 
     &__ink {
         stroke: fct.color(ink-light, touch);
 
         filter:
-            drop-shadow(-1px -1px 0 fct.color(highlight, touch))
-            drop-shadow(1px 2px 1px fct.color(shadow, touch))
-            drop-shadow(0 2px 3px fct.color(depth, touch));
+            drop-shadow(-1px -1px 0 fct.color(highlight, touch)) drop-shadow(1px 2px 1px fct.color(shadow, touch)) drop-shadow(0 2px 3px fct.color(depth, touch));
     }
 
     &__writing {
@@ -114,7 +110,7 @@
     }
 }
 
-@media (min-width: 951px) and (max-width: 1440px) {
+@media (min-width: 951px) {
     .touch {
         transform: scale(1.4);
         transform-origin: center bottom;
