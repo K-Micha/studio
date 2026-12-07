@@ -2,7 +2,7 @@
     [style.color]="content.hero().textColor">
 
     <app-header />
-    <app-burger-overlay [studio]="!mode.freelancer()" />
+    <app-burger-overlay [studio]="!mode.freelancer()" (selected)="onOverlaySelected($event)" />
     <app-demo-aside />
 
     @if (isHome()) {
