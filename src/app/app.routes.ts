@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { CanActivateFn, Routes } from '@angular/router';
-import { ServiceTest } from './pages/service-test/service-test';
+import { ServicePage } from './pages/service-page/service-page';
 
 /**
 *Provides an empty route for the existing home page.
@@ -26,7 +26,7 @@ export const routes: Routes = [
     },
     {
         path: ':serviceId',
-        component: ServiceTest,
+        component: ServicePage,
         canActivate: [serviceTestDelay]
     }
 ];
