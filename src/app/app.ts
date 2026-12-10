@@ -45,7 +45,7 @@ export class App {
 
   @ViewChild(Header) private header?: Header;
 
-  readonly isHome = signal(this.router.url === '/');
+  readonly isHome = signal(this.document.location?.pathname === '/');
 
 /**
 *Tracks completed navigation to toggle home page content.

@@ -1,0 +1,97 @@
+@use 'functions' as fct;
+
+:host {
+    display: block;
+}
+
+.service-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    min-height: 82dvh;
+    padding: fct.px-to-rem(128px) fct.px-to-rem(96px);
+    box-sizing: border-box;
+    overflow: hidden;
+
+    &__content {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: fct.size(24);
+        width: 100%;
+        max-width: fct.px-to-rem(520px);
+    }
+
+    &__title,
+    &__description {
+        margin: 0;
+    }
+
+    &__button {
+        display: inline-flex;
+        align-items: center;
+        gap: fct.size(24);
+    }
+
+    &__media {
+        position: absolute;
+        z-index: 1;
+        inset: 0 fct.px-to-rem(92px) 0 34%;
+        overflow: hidden;
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 30%;
+        }
+    }
+}
+
+@media (max-width: fct.breakpoint(laptop)) {
+    .service-hero {
+        padding-inline: fct.size(48);
+
+        &__media {
+            right: fct.size(48);
+        }
+    }
+}
+
+@media (max-width: fct.breakpoint(tablet)) {
+    .service-hero {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        min-height: 0;
+        padding: fct.px-to-rem(112px) fct.size(32) fct.size(48);
+
+        &__media {
+            position: relative;
+            inset: auto;
+            width: 100%;
+            height: 60dvh;
+            max-height: fct.px-to-rem(560px);
+            margin-top: fct.size(40);
+
+            img {
+                object-position: center 25%;
+            }
+        }
+    }
+}
+
+@media (max-width: fct.breakpoint(mobile)) {
+    .service-hero {
+        padding-inline: fct.size(24);
+
+        &__media {
+            height: 50dvh;
+            margin-top: fct.size(32);
+        }
+    }
+}
