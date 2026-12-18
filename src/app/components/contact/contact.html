@@ -41,12 +41,13 @@
             @if (data.cta.enabled) {
             <div id="booking" class="contact__ai">
                 <div class="contact__ai-content">
-                    <button class="contact__button" type="button" (click)="openChat()">
-                        <span class="contact__ai-icon">
+
+                    <button class="booking-button" type="button" (click)="openChat()">
+                        <span class="booking-button__icon">
                             <app-message-circle />
                         </span>
 
-                        <span class="contact__button--text">
+                        <span class="booking-button__text">
                             BOOK NOW
                         </span>
                     </button>
@@ -54,6 +55,7 @@
                     <div class="contact__ai-text">
                         <p>{{ data.cta.description }}</p>
                     </div>
+
                 </div>
             </div>
             }

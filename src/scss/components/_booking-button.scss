@@ -1,0 +1,74 @@
+@use '../abstract/mixins' as mx;
+
+.booking-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+
+    &__icon {
+        display: flex;
+        flex: 0 0 44px;
+        align-items: center;
+        justify-content: center;
+        height: 43px;
+
+        app-message-circle {
+            width: 40px;
+            height: 40px;
+        }
+    }
+
+    &__text {
+        position: relative;
+        padding: 12px 0;
+        white-space: nowrap;
+        font-weight: 600;
+        font-size: 18px;
+        text-shadow: 1px 1px 4px #1413132e;
+        color: color-mix(in srgb, #866334 30%, #C4AA7F 70%);
+
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            border-radius: 999px;
+            @include mx.hover-light;
+            clip-path: ellipse(50% 50% at 50% 50%);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 300ms ease;
+        }
+    }
+
+    &:hover,
+    &:focus-visible {
+        .booking-button__text::after {
+            transform: scaleX(1);
+        }
+    }
+
+    &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 5px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .booking-button__text::after {
+            transition: none;
+        }
+    }
+}

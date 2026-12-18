@@ -27,9 +27,14 @@
         </p>
 
         @if (item) {
-        <button class="hero__button" type="button" (click)="chat.open()">
-            <span>BOOK NOW</span>
-            <span aria-hidden="true">→</span>
+        <button class="booking-button" type="button" (click)="chat.open()">
+            <span class="booking-button__icon">
+                <app-message-circle />
+            </span>
+
+            <span class="booking-button__text">
+                BOOK NOW
+            </span>
         </button>
         } @else if (mode.freelancer()) {
         <div class="hero__socials">
