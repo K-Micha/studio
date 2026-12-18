@@ -27,6 +27,9 @@ export const FREELANCER_CONTENT = {
         title: 'BRIDAL',
         description: 'Bridal makeup for your most beautiful day.',
         image: 'assets/img/bridal.webp',
+        heroTitle: 'Bridal',
+        heroSubtitle: 'For your most beautiful day',
+        heroDescription: 'Whether natural, romantic or glamorous, I create a bridal look that makes you feel beautiful and confident throughout your special day.',
         sections: {
           details: true,
           pricing: true,
@@ -39,6 +42,9 @@ export const FREELANCER_CONTENT = {
         title: 'BEAUTY',
         description: 'Daytime and evening makeup for every occasion.',
         image: 'assets/img/beauty.webp',
+        heroTitle: 'Beauty',
+        heroSubtitle: 'Your beauty, your moment',
+        heroDescription: 'From soft everyday elegance to glamorous evening looks, I create makeup that highlights your natural features and personal style.',
         sections: {
           details: true,
           pricing: true,
@@ -51,6 +57,9 @@ export const FREELANCER_CONTENT = {
         title: 'EDITORIAL',
         description: 'Creative looks for photoshoots and campaigns.',
         image: 'assets/img/editorial.webp',
+        heroTitle: 'Editorial',
+        heroSubtitle: 'Where beauty meets creativity',
+        heroDescription: 'Expressive makeup concepts for photoshoots, campaigns and creative projects, designed to bring your vision to life.',
         sections: {
           details: true,
           pricing: true,
@@ -63,6 +72,9 @@ export const FREELANCER_CONTENT = {
         title: 'SFX & CREATIVE',
         description: 'Special effects and creative transformations.',
         image: 'assets/img/sfx.webp',
+        heroTitle: 'SFX & Creative',
+        heroSubtitle: 'Beyond ordinary makeup',
+        heroDescription: 'From imaginative transformations to dramatic special effects, I bring characters, concepts and extraordinary ideas to life.',
         sections: {
           details: true,
           pricing: true,
@@ -75,6 +87,9 @@ export const FREELANCER_CONTENT = {
         title: 'EYES',
         description: 'Expressive eye makeup that makes every glance unforgettable.',
         image: 'assets/img/eyes.webp',
+        heroTitle: 'Eyes',
+        heroSubtitle: 'Make every glance unforgettable',
+        heroDescription: 'Beautifully defined eyes, soft blending and expressive details tailored to your features, style and occasion.',
         sections: {
           details: true,
           pricing: true,
@@ -84,6 +99,7 @@ export const FREELANCER_CONTENT = {
       }
     ]
   },
+
   about: {
     image: 'assets/img/lisa.webp',
     eyebrow: 'ABOUT ME',
@@ -97,6 +113,7 @@ export const FREELANCER_CONTENT = {
                         special occasion, I approach every project with creativity,
                         precision and a genuine passion for makeup artistry.`
   },
+
   contact: {
     eyebrow: 'CONTACT',
     title: 'Get in Touch',
@@ -122,6 +139,7 @@ export const FREELANCER_CONTENT = {
       description: 'Use my AI assistant to describe your wishes, share your details and request an appointment.'
     }
   },
+
   socials: {
     instagram: 'https://www.instagram.com/',
     tiktok: 'https://www.tiktok.com/',
@@ -131,5 +149,5 @@ export const FREELANCER_CONTENT = {
     behance: '',
     facebook: '',
     threads: ''
-  },
+  }
 };

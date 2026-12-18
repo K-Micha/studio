@@ -2,58 +2,88 @@
 @use '../../../scss/components/booking-button';
 
 .hero.hero--service {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: center;
-    height: auto;
-    min-height: 82dvh;
-    padding: fct.px-to-rem(128px) fct.px-to-rem(96px);
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+    height: 100dvh;
+    min-height: 100dvh;
+    padding: fct.px-to-rem(150px) fct.px-to-rem(96px) fct.px-to-rem(120px);
     box-sizing: border-box;
     overflow: hidden;
+    background-color: #F5EEE5;
+    color: #241C18;
+
+    .hero__media {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: auto;
+        left: auto;
+        width: auto;
+        max-width: none;
+        height: 100%;
+        object-fit: contain;
+        object-position: right center;
+
+        -webkit-mask-image: linear-gradient(to right,
+                transparent 0%,
+                black 30%);
+
+        mask-image: linear-gradient(to right,
+                transparent 0%,
+                black 30%);
+    }
 
     .hero__content {
         position: relative;
+        z-index: 2;
         top: auto;
         left: auto;
         width: 100%;
-        max-width: fct.px-to-rem(520px);
+        max-width: fct.px-to-rem(480px);
         height: auto;
         padding: 0;
         justify-content: flex-start;
-        gap: fct.size(24);
+        align-items: flex-start;
+        gap: fct.size(16);
+    }
+
+    .hero__breadcrumb {
+        margin: 0 0 fct.size(12);
+        font-size: fct.px-to-rem(14px);
+        font-weight: 600;
+        line-height: 1.4;
+        letter-spacing: 0.04em;
     }
 
     .hero__title {
-        font-size: revert;
-        font-weight: revert;
-        line-height: normal;
-        letter-spacing: normal;
+        margin: 0;
+        font-size: clamp(56px, 5.5vw, 88px);
+        font-weight: 500;
+        line-height: 1.05;
+        letter-spacing: -0.035em;
         white-space: normal;
+    }
+
+    .hero__subtitle {
+        margin: 0;
+        font-size: clamp(24px, 2.5vw, 36px);
+        font-weight: 400;
+        font-style: italic;
+        line-height: 1.2;
     }
 
     .hero__desc {
-        max-width: none;
-        font-size: inherit;
-        font-weight: normal;
-        line-height: normal;
+        margin: 0;
+        max-width: fct.px-to-rem(420px);
+        font-size: fct.px-to-rem(18px);
+        font-weight: 400;
+        line-height: 1.5;
         white-space: normal;
     }
 
-    .hero__button {
-        display: inline-flex;
-        align-items: center;
-        gap: fct.size(24);
-    }
-
-    .hero__media {
-        top: 0;
-        right: fct.px-to-rem(92px);
-        bottom: 0;
-        left: 34%;
-        width: calc(66% - #{fct.px-to-rem(92px)});
-        height: 100%;
-        object-fit: cover;
-        object-position: center 30%;
+    .booking-button {
+        margin-top: fct.size(16);
     }
 }
 
@@ -61,9 +91,8 @@
     .hero.hero--service {
         padding-inline: fct.size(48);
 
-        .hero__media {
-            right: fct.size(48);
-            width: calc(66% - #{fct.size(48)});
+        .hero__content {
+            max-width: fct.px-to-rem(420px);
         }
     }
 }
@@ -73,34 +102,86 @@
         display: flex;
         flex-direction: column;
         align-items: stretch;
-        min-height: 0;
-        padding: fct.px-to-rem(112px) fct.size(32) fct.size(48);
-
-        .hero__content {
-            order: 0;
-            max-width: 100%;
-        }
+        justify-content: flex-end;
+        height: auto;
+        min-height: 100dvh;
+        padding: 46dvh fct.size(32) fct.size(64);
 
         .hero__media {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: auto;
+            left: auto;
+            width: auto;
+            max-width: none;
+            height: 80dvh;
+            max-height: none;
+            margin-top: 0;
+            object-fit: contain;
+            object-position: right top;
+
+            -webkit-mask-image: linear-gradient(to bottom,
+                    black 0%,
+                    black 38%,
+                    transparent 80%);
+
+            mask-image: linear-gradient(to bottom,
+                    black 0%,
+                    black 38%,
+                    transparent 80%);
+        }
+
+        .hero__content {
             position: relative;
-            inset: auto;
-            order: 1;
+            z-index: 2;
+            top: auto;
+            bottom: auto;
+            left: auto;
+            order: 0;
             width: 100%;
-            height: 60dvh;
-            max-height: fct.px-to-rem(560px);
-            margin-top: fct.size(40);
-            object-position: center 25%;
+            max-width: 100%;
+            height: auto;
+            padding: 0;
+            gap: fct.size(16);
+        }
+
+        .hero__title {
+            font-size: clamp(48px, 9vw, 72px);
         }
     }
 }
 
 @media (max-width: fct.breakpoint(mobile)) {
     .hero.hero--service {
-        padding-inline: fct.size(24);
+        padding: 46dvh fct.size(24) fct.size(48);
 
         .hero__media {
-            height: 50dvh;
-            margin-top: fct.size(32);
+            height: 72dvh;
+        }
+
+        .hero__subtitle {
+            font-size: fct.px-to-rem(24px);
+        }
+
+        .hero__desc {
+            font-size: fct.px-to-rem(16px);
+        }
+    }
+}
+
+@media (max-width: fct.breakpoint(mobile-small)) {
+    .hero.hero--service {
+        .hero__title {
+            font-size: fct.px-to-rem(40px);
+        }
+
+        .hero__subtitle {
+            font-size: fct.px-to-rem(22px);
+        }
+
+        .hero__desc {
+            font-size: fct.px-to-rem(16px);
         }
     }
 }

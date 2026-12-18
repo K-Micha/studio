@@ -14,30 +14,49 @@
 
     <div class="hero__content">
 
-        @if (!item) {
-        <span class="hero__label">{{ data.label }}</span>
-        }
+        @if (item) {
 
-        <h1 class="hero__title">
-            {{ item ? item.title : data.title }}
-        </h1>
-
-        <p class="hero__desc">
-            {{ item ? item.description : data.description }}
+        <p class="hero__breadcrumb">
+            SERVICES / {{ item.title }}
         </p>
 
-        @if (item) {
+        <h1 class="hero__title">
+            {{ item.heroTitle }}
+        </h1>
+
+        <p class="hero__subtitle">
+            {{ item.heroSubtitle }}
+        </p>
+
+        <p class="hero__desc">
+            {{ item.heroDescription }}
+        </p>
+
         <button class="booking-button" type="button"
             (click)="chat.openAppointment({ serviceId: item.id, serviceTitle: item.title })">
-
             <span class="booking-button__text">
                 BOOK NOW
             </span>
         </button>
-        } @else if (mode.freelancer()) {
+
+        } @else {
+
+        <span class="hero__label">{{ data.label }}</span>
+
+        <h1 class="hero__title">
+            {{ data.title }}
+        </h1>
+
+        <p class="hero__desc">
+            {{ data.description }}
+        </p>
+
+        @if (mode.freelancer()) {
         <div class="hero__socials">
             <app-icons [platforms]="['instagram', 'tiktok', 'pinterest']" />
         </div>
+        }
+
         }
 
     </div>
