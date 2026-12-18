@@ -1,95 +1,103 @@
 @use 'functions' as fct;
 
-:host {
-    display: block;
-}
-
-.service-hero {
-    position: relative;
+.hero.hero--service {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
+    height: auto;
     min-height: 82dvh;
     padding: fct.px-to-rem(128px) fct.px-to-rem(96px);
     box-sizing: border-box;
     overflow: hidden;
 
-    &__content {
+    .hero__content {
         position: relative;
-        z-index: 2;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: fct.size(24);
+        top: auto;
+        left: auto;
         width: 100%;
         max-width: fct.px-to-rem(520px);
+        height: auto;
+        padding: 0;
+        justify-content: flex-start;
+        gap: fct.size(24);
     }
 
-    &__title,
-    &__description {
-        margin: 0;
+    .hero__title {
+        font-size: revert;
+        font-weight: revert;
+        line-height: normal;
+        letter-spacing: normal;
+        white-space: normal;
     }
 
-    &__button {
+    .hero__desc {
+        max-width: none;
+        font-size: inherit;
+        font-weight: normal;
+        line-height: normal;
+        white-space: normal;
+    }
+
+    .hero__button {
         display: inline-flex;
         align-items: center;
         gap: fct.size(24);
     }
 
-    &__media {
-        position: absolute;
-        z-index: 1;
-        inset: 0 fct.px-to-rem(92px) 0 34%;
-        overflow: hidden;
-
-        img {
-            display: block;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center 30%;
-        }
+    .hero__media {
+        top: 0;
+        right: fct.px-to-rem(92px);
+        bottom: 0;
+        left: 34%;
+        width: calc(66% - #{fct.px-to-rem(92px)});
+        height: 100%;
+        object-fit: cover;
+        object-position: center 30%;
     }
 }
 
 @media (max-width: fct.breakpoint(laptop)) {
-    .service-hero {
+    .hero.hero--service {
         padding-inline: fct.size(48);
 
-        &__media {
+        .hero__media {
             right: fct.size(48);
+            width: calc(66% - #{fct.size(48)});
         }
     }
 }
 
 @media (max-width: fct.breakpoint(tablet)) {
-    .service-hero {
+    .hero.hero--service {
         display: flex;
         flex-direction: column;
         align-items: stretch;
         min-height: 0;
         padding: fct.px-to-rem(112px) fct.size(32) fct.size(48);
 
-        &__media {
+        .hero__content {
+            order: 0;
+            max-width: 100%;
+        }
+
+        .hero__media {
             position: relative;
             inset: auto;
+            order: 1;
             width: 100%;
             height: 60dvh;
             max-height: fct.px-to-rem(560px);
             margin-top: fct.size(40);
-
-            img {
-                object-position: center 25%;
-            }
+            object-position: center 25%;
         }
     }
 }
 
 @media (max-width: fct.breakpoint(mobile)) {
-    .service-hero {
+    .hero.hero--service {
         padding-inline: fct.size(24);
 
-        &__media {
+        .hero__media {
             height: 50dvh;
             margin-top: fct.size(32);
         }

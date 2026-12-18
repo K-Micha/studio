@@ -1,6 +1,7 @@
 @use 'functions' as fct;
 @use 'mixins' as mx;
 @use 'media-img';
+@use 'service';
 
 .hero {
     position: relative;

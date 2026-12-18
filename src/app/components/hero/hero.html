@@ -1,25 +1,41 @@
 @let data = hero();
+@let item = service();
 
-<section class="hero" [class.hero--studio]="mode.studio()" [class.hero--portrait]="data.layout === 'portrait'">
-    @if (data.layout === 'video') {
+<section class="hero" [class.hero--studio]="!item && mode.studio()"
+    [class.hero--portrait]="!item && data.layout === 'portrait'" [class.hero--service]="!!item">
+
+    @if (!item && data.layout === 'video') {
     <video class="hero__media" [src]="data.video" [attr.poster]="data.image ?? null" [muted]="true" autoplay loop
         playsinline preload="metadata" aria-hidden="true"></video>
     } @else {
-    <img class="hero__media" [class.hero__portrait]="data.layout === 'portrait'" [src]="data.image" alt=""
-        fetchpriority="high">
+    <img class="hero__media" [class.hero__portrait]="!item && data.layout === 'portrait'"
+        [src]="item ? item.image : data.image" [alt]="item ? item.title : ''" fetchpriority="high">
     }
 
     <div class="hero__content">
+
+        @if (!item) {
         <span class="hero__label">{{ data.label }}</span>
+        }
 
-        <h1 class="hero__title">{{ data.title }}</h1>
+        <h1 class="hero__title">
+            {{ item ? item.title : data.title }}
+        </h1>
 
-        <p class="hero__desc">{{ data.description }}</p>
+        <p class="hero__desc">
+            {{ item ? item.description : data.description }}
+        </p>
 
-        @if (mode.freelancer()) {
+        @if (item) {
+        <button class="hero__button" type="button" (click)="chat.open()">
+            <span>BOOK NOW</span>
+            <span aria-hidden="true">→</span>
+        </button>
+        } @else if (mode.freelancer()) {
         <div class="hero__socials">
             <app-icons [platforms]="['instagram', 'tiktok', 'pinterest']" />
         </div>
         }
+
     </div>
 </section>
