@@ -27,10 +27,8 @@
         </p>
 
         @if (item) {
-        <button class="booking-button" type="button" (click)="chat.open()">
-            <span class="booking-button__icon">
-                <app-message-circle />
-            </span>
+        <button class="booking-button" type="button"
+            (click)="chat.openAppointment({ serviceId: item.id, serviceTitle: item.title })">
 
             <span class="booking-button__text">
                 BOOK NOW

@@ -4,7 +4,6 @@ import { WebsiteModeService } from '../../core/website-mode.service';
 import { FREELANCER_CONTENT } from '../../core/content/freelancer.content';
 import { ChatService } from '../../shared/chat/chat';
 import { Icons } from '../../shared/icons/icons';
-import { MessageCircle } from '../../shared/icons/message-circle/message-circle';
 
 type ServiceItem = (typeof FREELANCER_CONTENT.services.items)[number];
 
@@ -13,7 +12,7 @@ type ServiceItem = (typeof FREELANCER_CONTENT.services.items)[number];
 */
 @Component({
   selector: 'app-hero',
-  imports: [Icons, MessageCircle],
+  imports: [Icons,],
   templateUrl: './hero.html',
   styleUrl: './hero.scss'
 })

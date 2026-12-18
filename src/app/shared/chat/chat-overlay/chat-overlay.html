@@ -60,7 +60,12 @@
 
         @if (chatMode() === 'appointment') {
         <p class="chat__welcome">
+            @if (chat.appointmentContext(); as context) {
+            You're enquiring about {{ context.serviceTitle }}.
             How can I help you with your appointment?
+            } @else {
+            How can I help you with your appointment?
+            }
         </p>
         } @else {
         <p class="chat__welcome">

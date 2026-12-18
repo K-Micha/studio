@@ -21,7 +21,7 @@ export class Contact {
   readonly contact = this.content.contact;
 
 /**
-*Opens the chat and scrolls to the top on widescreen displays.
+*Opens the main chat menu and scrolls to the top on widescreen displays.
 */
   openChat(): void {
     if (window.innerWidth < 2240 || window.scrollY === 0) {

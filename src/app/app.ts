@@ -22,31 +22,20 @@ import type { OverlayLink } from './components/burger-overlay/burger-overlay';
 */
 @Component({
   selector: 'app-root',
-  imports: [
-    ...SHARED_IMPORTS,
-    Hero,
-    Touch,
-    Services,
-    AboutMe,
-    Reviews,
-    Footer
-  ],
+  imports: [...SHARED_IMPORTS, Hero, Touch, Services, AboutMe, Reviews, Footer],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
 export class App {
   readonly mode = inject(WebsiteModeService);
   readonly content = inject(WebsiteContentService);
-
   private readonly router = inject(Router);
   private readonly document = inject(DOCUMENT);
   private readonly chat = inject(ChatService);
   private readonly serviceNavigation = inject(ServiceNavigationService);
   private readonly destroyRef = inject(DestroyRef);
   private navigationTimer?: ReturnType<typeof setTimeout>;
-
   @ViewChild(Header) private header?: Header;
-
   readonly isHome = signal(this.document.location?.pathname === '/');
 
 /**
@@ -57,7 +46,6 @@ export class App {
       filter((event): event is NavigationEnd => event instanceof NavigationEnd),
       takeUntilDestroyed()
     ).subscribe(event => this.isHome.set(event.urlAfterRedirects === '/'));
-
     this.destroyRef.onDestroy(() => clearTimeout(this.navigationTimer));
   }
 
@@ -74,7 +62,7 @@ export class App {
     }
     clearTimeout(this.navigationTimer);
     this.navigationTimer = setTimeout(() => {
-      if (link.target === 'booking') this.chat.open();
+      if (link.target === 'booking') this.chat.openAppointment();
       else if (link.target === 'gallery') this.serviceNavigation.openGallery();
       else this.scrollToSection(link.target);
     }, 350);

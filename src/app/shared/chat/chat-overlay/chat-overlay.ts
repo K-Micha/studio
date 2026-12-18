@@ -1,8 +1,7 @@
 import { Component, effect, inject, signal, viewChild } from '@angular/core';
 import type { ElementRef } from '@angular/core';
 import { ChatService } from '../chat';
-
-type ChatMode = 'selection' | 'appointment' | 'support';
+import type { ChatMode } from '../chat';
 
 /**
 *Provides the AI consultation interface.
@@ -15,7 +14,7 @@ type ChatMode = 'selection' | 'appointment' | 'support';
 })
 export class ChatOverlay {
   readonly chat = inject(ChatService);
-  readonly chatMode = signal<ChatMode>('selection');
+  readonly chatMode = this.chat.mode;
   readonly inputExpanded = signal(false);
 
   private readonly dialog = viewChild<ElementRef<HTMLDialogElement>>('dialog');
@@ -40,7 +39,7 @@ export class ChatOverlay {
 
 /**
 *Handles native dialog cancellation.
-*@param event - Dialog cancellation event.
+*@param {Event} event Dialog cancellation event.
 */
   onCancel(event: Event): void {
     event.preventDefault();
@@ -49,10 +48,10 @@ export class ChatOverlay {
 
 /**
 *Selects the active chat mode.
-*@param mode - Selected consultation mode.
+*@param {ChatMode} mode Selected consultation mode.
 */
   selectMode(mode: ChatMode): void {
-    this.chatMode.set(mode);
+    this.chat.selectMode(mode);
     this.inputExpanded.set(false);
   }
 
@@ -72,7 +71,7 @@ export class ChatOverlay {
 
 /**
 *Scrolls to the latest message after the input transition.
-*@param event - Completed CSS transition.
+*@param {TransitionEvent} event Completed CSS transition.
 */
   onInputTransition(event: TransitionEvent): void {
     if (event.propertyName !== 'height' || event.target !== event.currentTarget) return;
