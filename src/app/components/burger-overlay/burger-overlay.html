@@ -13,30 +13,35 @@
             <button class="overlay__link" type="button"
                 [class.overlay__link--loading]="loadingLink()?.target === 'portfolio'" [disabled]="navigationLocked()"
                 (click)="selectLink({ label: 'PORTFOLIO', target: 'portfolio' })">
-
                 PORTFOLIO
-
             </button>
+
+            @for (link of serviceNavigation.links(); track link.target) {
+            <button class="overlay__link" type="button"
+                [class.overlay__link--loading]="loadingLink()?.target === link.target" [disabled]="navigationLocked()"
+                (click)="selectLink(link)">
+                {{ link.label }}
+            </button>
+            }
+
             } @else if (mode.studio()) {
             <button class="overlay__link" type="button"
                 [class.overlay__link--loading]="loadingLink()?.target === 'home'" [disabled]="navigationLocked()"
                 (click)="selectLink({ label: 'HOME', target: 'home' })">
-
                 HOME
-
             </button>
             }
 
             }
 
+            @if (!(isSubPage() && mode.freelancer())) {
             @for (link of links(); track link.target) {
             <button class="overlay__link" type="button" [class.overlay__link--booking]="link.target === 'booking'"
                 [class.overlay__link--loading]="loadingLink() === link" [disabled]="navigationLocked()"
                 (click)="selectLink(link)">
-
                 {{ link.label }}
-
             </button>
+            }
             }
 
         </nav>

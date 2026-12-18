@@ -5,6 +5,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs';
 import { WebsiteModeService } from './core/website-mode.service';
 import { WebsiteContentService } from './core/website-content.service';
+import { ServiceNavigationService } from './core/service-navigation.service';
 import { SHARED_IMPORTS } from './imports';
 import { Header } from './components/header/header';
 import { Hero } from './components/hero/hero';
@@ -40,6 +41,7 @@ export class App {
   private readonly router = inject(Router);
   private readonly document = inject(DOCUMENT);
   private readonly chat = inject(ChatService);
+  private readonly serviceNavigation = inject(ServiceNavigationService);
   private readonly destroyRef = inject(DestroyRef);
   private navigationTimer?: ReturnType<typeof setTimeout>;
 
@@ -66,12 +68,14 @@ export class App {
   onOverlaySelected(link: OverlayLink): void {
     this.closeBurger();
     if (link.target === 'home' || link.target === 'portfolio') {
+      this.serviceNavigation.closeGallery();
       void this.router.navigateByUrl('/');
       return;
     }
     clearTimeout(this.navigationTimer);
     this.navigationTimer = setTimeout(() => {
       if (link.target === 'booking') this.chat.open();
+      else if (link.target === 'gallery') this.serviceNavigation.openGallery();
       else this.scrollToSection(link.target);
     }, 350);
   }

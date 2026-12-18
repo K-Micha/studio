@@ -1,9 +1,11 @@
+import { DOCUMENT } from '@angular/common';
 import { Component, computed, DestroyRef, effect, inject, input, output, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { BurgerStateService } from '../../core/burger-state';
 import { WebsiteModeService } from '../../core/website-mode.service';
+import { ServiceNavigationService } from '../../core/service-navigation.service';
 import { FREELANCER_CONTENT } from '../../core/content/freelancer.content';
 import { Icons, type IconLinks, type IconPlatform } from '../../shared/icons/icons';
 
@@ -21,10 +23,12 @@ export type OverlayLink = {
 export class BurgerOverlay {
   private readonly burgerState = inject(BurgerStateService);
   private readonly router = inject(Router);
+  private readonly document = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
   private selectionTimer?: ReturnType<typeof setTimeout>;
 
   readonly mode = inject(WebsiteModeService);
+  readonly serviceNavigation = inject(ServiceNavigationService);
   readonly isOpen = this.burgerState.isOpen;
   readonly studio = input(false);
   readonly selected = output<OverlayLink>();
@@ -36,7 +40,7 @@ export class BurgerOverlay {
       filter((event): event is NavigationEnd => event instanceof NavigationEnd),
       map(event => event.urlAfterRedirects.split('?')[0] !== '/')
     ),
-    { initialValue: this.router.url.split('?')[0] !== '/' }
+    { initialValue: (this.document.location?.pathname ?? '/') !== '/' }
   );
 
   readonly socialLinks = input<IconLinks>(FREELANCER_CONTENT.socials);

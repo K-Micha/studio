@@ -5,6 +5,7 @@ import { NavigationEnd, Router } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { WebsiteModeService } from '../../core/website-mode.service';
 import { WebsiteContentService } from '../../core/website-content.service';
+import { ServiceNavigationService } from '../../core/service-navigation.service';
 import { BurgerStateService } from '../../core/burger-state';
 import { LocationSwitcher } from '../../shared/location-switcher/location-switcher';
 import { BurgerAnimation } from './ts/burger';
@@ -21,6 +22,7 @@ export class Header {
   readonly burger = new BurgerAnimation();
   readonly hover = new HoverAnimation();
   readonly brand = inject(WebsiteContentService);
+  readonly serviceNavigation = inject(ServiceNavigationService);
 
   private readonly burgerState = inject(BurgerStateService);
   private readonly router = inject(Router);
@@ -35,7 +37,7 @@ export class Header {
       filter((event): event is NavigationEnd => event instanceof NavigationEnd),
       map(event => event.urlAfterRedirects.split('?')[0] !== '/')
     ),
-    { initialValue: this.router.url.split('?')[0] !== '/' }
+    { initialValue: (this.document.location?.pathname ?? '/') !== '/' }
   );
 
 /**
@@ -49,6 +51,26 @@ export class Header {
         this.burgerState.close();
       }
     });
+  }
+
+/**
+*Navigates from a freelancer subpage to the portfolio.
+*/
+  navigatePortfolio(): void {
+    this.serviceNavigation.closeGallery();
+    void this.router.navigateByUrl('/');
+  }
+
+/**
+*Processes navigation within an enabled service section.
+*@param {string} target Section target.
+*/
+  navigateService(target: string): void {
+    if (target === 'gallery') {
+      this.serviceNavigation.openGallery();
+      return;
+    }
+    this.scrollToSection(target);
   }
 
 /**

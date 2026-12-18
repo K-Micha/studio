@@ -26,31 +26,61 @@ export const FREELANCER_CONTENT = {
         id: 'bridal',
         title: 'BRIDAL',
         description: 'Bridal makeup for your most beautiful day.',
-        image: 'assets/img/bridal.webp'
+        image: 'assets/img/bridal.webp',
+        sections: {
+          details: true,
+          pricing: true,
+          preview: true,
+          faq: true
+        }
       },
       {
         id: 'beauty',
         title: 'BEAUTY',
         description: 'Daytime and evening makeup for every occasion.',
-        image: 'assets/img/beauty.webp'
+        image: 'assets/img/beauty.webp',
+        sections: {
+          details: true,
+          pricing: true,
+          preview: true,
+          faq: true
+        }
       },
       {
         id: 'editorial',
         title: 'EDITORIAL',
         description: 'Creative looks for photoshoots and campaigns.',
-        image: 'assets/img/editorial.webp'
+        image: 'assets/img/editorial.webp',
+        sections: {
+          details: true,
+          pricing: true,
+          preview: true,
+          faq: true
+        }
       },
       {
         id: 'sfx',
         title: 'SFX & CREATIVE',
         description: 'Special effects and creative transformations.',
-        image: 'assets/img/sfx.webp'
+        image: 'assets/img/sfx.webp',
+        sections: {
+          details: true,
+          pricing: true,
+          preview: true,
+          faq: true
+        }
       },
       {
         id: 'eyes',
         title: 'EYES',
         description: 'Expressive eye makeup that makes every glance unforgettable.',
-        image: 'assets/img/eyes.webp'
+        image: 'assets/img/eyes.webp',
+        sections: {
+          details: true,
+          pricing: true,
+          preview: true,
+          faq: true
+        }
       }
     ]
   },

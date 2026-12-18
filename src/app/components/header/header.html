@@ -18,15 +18,27 @@
 
         @if (isSubPage()) {
         @if (mode.freelancer()) {
-        <div class="nav__item nav__item--portfolio" (pointerenter)="hover.enter($event, nav, line)">
+        <div class="nav__item nav__item--portfolio" role="link" tabindex="0"
+          (pointerenter)="hover.enter($event, nav, line)" (click)="navigatePortfolio()"
+          (keydown.enter)="navigatePortfolio()">
           <p class="nav__text">PORTFOLIO</p>
         </div>
+
+        @for (link of serviceNavigation.links(); track link.target) {
+        <div class="nav__item" role="link" tabindex="0" (pointerenter)="hover.enter($event, nav, line)"
+          (click)="navigateService(link.target)" (keydown.enter)="navigateService(link.target)">
+          <p class="nav__text">{{ link.label }}</p>
+        </div>
+        }
+
         } @else if (mode.studio()) {
         <div class="nav__item nav__item--home" (pointerenter)="hover.enter($event, nav, line)">
           <p class="nav__text">HOME</p>
         </div>
         }
         }
+
+        @if (!(isSubPage() && mode.freelancer())) {
 
         @if (mode.freelancer()) {
         <div class="nav__item" (pointerenter)="hover.enter($event, nav, line)" (click)="scrollToSection('about')">
@@ -52,11 +64,14 @@
           <p class="nav__text">CONTACT</p>
         </div>
 
+        }
+
         <span #line class="nav__line" [class.nav__line--animate]="hover.animate()" aria-hidden="true"
           [style.width.px]="hover.width()" [style.transform]="'translateX(' + hover.x() + 'px)'"></span>
 
       </nav>
 
+      @if (!(isSubPage() && mode.freelancer())) {
       <div class="lang switcher" [class.switcher--open]="isLanguageOpen()">
         <div class="switcher__panel">
 
@@ -81,6 +96,7 @@
           </div>
         </div>
       </div>
+      }
 
       @if (mode.multipleLocations()) {
       <app-location-switcher />
