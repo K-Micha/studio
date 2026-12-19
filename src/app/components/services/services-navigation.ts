@@ -1,6 +1,8 @@
 import { inject, Injectable, signal } from '@angular/core';
 import { Router } from '@angular/router';
 
+const NAVIGATION_DELAY = 2000;
+
 /**
 *Handles service navigation, viewport alignment and scroll locking.
 */
@@ -43,15 +45,15 @@ export class ServicesNavigation {
   }
 
 /**
-*Aligns the selected service card within the viewport.
+*Smoothly centers the selected service card within the viewport.
 *@param event - Click event originating from the service link.
 */
   private alignSelectedCard(event: MouseEvent): void {
     if (!(event.currentTarget instanceof Element)) return;
     event.currentTarget.closest('article')?.scrollIntoView({
-      behavior: 'instant',
+      behavior: 'smooth',
       block: 'center',
-      inline: 'nearest'
+      inline: 'center'
     });
   }
 
@@ -74,12 +76,13 @@ export class ServicesNavigation {
   }
 
 /**
-*Navigates to the selected service and handles the result.
+*Waits for the loader before navigating to the selected service.
 *@param id - Selected service identifier.
 */
   private async openService(id: string): Promise<void> {
     let success = false;
     try {
+      await this.waitForLoader();
       success = await this.router.navigateByUrl('/' + encodeURIComponent(id));
       if (!success) console.warn('Service navigation cancelled:', id);
     } catch (error: unknown) {
@@ -87,6 +90,16 @@ export class ServicesNavigation {
     } finally {
       this.finishNavigation(success);
     }
+  }
+
+/**
+*Keeps the loading animation visible before route navigation.
+*@returns Promise resolving after the loading delay.
+*/
+  private waitForLoader(): Promise<void> {
+    return new Promise(resolve => {
+      window.setTimeout(resolve, NAVIGATION_DELAY);
+    });
   }
 
 /**

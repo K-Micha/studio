@@ -1,4 +1,3 @@
-
 import { Component, input } from '@angular/core';
 import { CircleArrow } from '../../shared/icons/circle-arrow/circle-arrow';
 
